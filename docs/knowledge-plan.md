@@ -112,3 +112,51 @@ are `LABEL_0` to `LABEL_6` and are mapped to the WikiANN order, and the
 tokenizer's offsets cut Bengali words, so spans are snapped to whole words.
 Before the second fix, 108 of 150 captions had a "name" that was a single
 character.
+
+## Amendment 2: what the object detector's output actually is
+
+Made after reading 32 validation memes (two random sheets of 16, seeds 0 and 1,
+`scripts/contact_sheet.py`) and before any model was trained on object features.
+Labels are in `docs/data/object-precision-sample.json`. Each detection was
+judged against the picture: correct (clearly there), wrong (clearly absent),
+uncertain (plausible, not certain). Crowd counts (8, 9, 11, 16 persons in one
+meme) cannot be verified and are left out: 56 detections.
+
+| detected class | verifiable | correct | wrong | uncertain | strict precision (95% CI) |
+| --- | --- | --- | --- | --- | --- |
+| all | 77 | 39 | 23 | 15 | 50.6% (39.7 to 61.5%) |
+| person | 52 | 38 | 12 | 2 | 73.1% (59.7 to 83.2%) |
+| everything else | 25 | 1 | 11 | 13 | 4.0% (0.7 to 19.5%) |
+
+**What this means.** The pooled figure is 50.6%, which clears the 50% line in
+Amendment 1 by a hair, and its interval reaches 39.7%. It should not be read as
+a pass. 76% of all detections in the corpus are `person`, and 48% of training
+memes have no detection other than `person`. The detector is a decent person
+counter (73%). Every other class is close to unusable on memes: `tennis racket`
+for a guitar, `bus` for a military truck, `frisbee` for a logo, `cell phone`
+twice on a black-and-white film still, `teddy bear` on a cartoon. The 13
+uncertain ones are mostly `tie` and furniture.
+
+Recall was not measured, but it is visibly incomplete: stylised and cartoon
+figures are often missed (a Spider-Man-like figure got nothing; one of two Drake
+panels was missed).
+
+So the "+objects" input is, in practice, **a person count plus noise**. That is
+a weaker thing than the "external knowledge" the BHM authors name, and the paper
+must say so.
+
+**Decision.** Run the pre-registered "+objects" cell exactly as specified:
+training on cached features costs about a minute per run, and a null is
+reportable. Two diagnostic cells are added now, before any training, to say
+which part of the input carries any effect. They are descriptive and sit outside
+the Holm family:
+
+- `+person count only`: one number, `log(1 + persons)`.
+- `+non-person only`: the 79 other classes, person removed.
+
+Expectation, written down so it cannot be adjusted afterwards: a null for all
+three, with at most a small effect from the person count. A positive result on
+"+objects" that is matched by its shuffled control, or that disappears when
+person is removed, will be reported as not coming from object knowledge.
+
+The names arm stays parked under Amendment 1.
