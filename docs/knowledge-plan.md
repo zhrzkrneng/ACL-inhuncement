@@ -160,3 +160,41 @@ three, with at most a small effect from the person count. A positive result on
 person is removed, will be reported as not coming from object knowledge.
 
 The names arm stays parked under Amendment 1.
+
+## Amendment 3: the cells that are actually run
+
+Written before any model was trained on object features.
+
+With names parked, the primary family of three comparisons shrinks to the one
+that exists: **+objects against baseline**. One test needs no Holm correction,
+and it is stated as one test. The family was never widened; it only lost members
+that are not run, so no claim can have been moved out of it to survive.
+
+All cells: task 1, `configs/clip_b32_xglm.yaml`, `concat`, seeds 0 to 9,
+validation macro F1 for selection, 20 epochs, learning rate 1e-4, every other
+setting as in the variance probe.
+
+| cell | role |
+| --- | --- |
+| `concat` | baseline (seeds 0 to 4 are the probe's, seeds 5 to 9 are new; all ten are re-run with the final code and the five old ones checked against the probe's files) |
+| `concat+objects` | **the one primary comparison** |
+| `concat+objects-shuffled` | control: same input, rows permuted across memes |
+| `concat+person` | diagnostic, descriptive |
+| `concat+nonperson` | diagnostic, descriptive |
+
+Reading rules, fixed now:
+
+- Primary: `+objects` against `concat`, paired t-test over seeds and paired
+  bootstrap over test memes (`scripts/compare_cells.py`), alpha = 0.05.
+- A claim of "no effect" requires equivalence: TOST at +/- 2.0 macro F1, over
+  seeds and, separately, the 90% interval over test memes inside +/- 2.0. If the
+  seed-level TOST passes and the meme-level one does not, the null is reported as
+  not established, because only the second carries the test-set noise.
+- A difference in `+objects` that `+objects-shuffled` reproduces is not
+  knowledge. The control is compared with the baseline in the same way.
+- The diagnostics are descriptive and are not corrected for or counted in any
+  family.
+
+The baseline's seed-0 result on task 1 was reproduced bit for bit by the code
+that adds the knowledge input (same epoch, same macro F1, probabilities equal),
+which is what allows its earlier seeds to stand.

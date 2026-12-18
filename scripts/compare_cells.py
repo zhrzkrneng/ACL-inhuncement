@@ -49,6 +49,41 @@ def paired_over_seeds(a: np.ndarray, b: np.ndarray) -> dict:
     }
 
 
+def tost_over_seeds(a: np.ndarray, b: np.ndarray, margin: float) -> dict:
+    """Two one-sided t-tests that the paired difference lies within +/- margin.
+
+    A failed test of "no difference" is not evidence of none. This asks the
+    opposite question, so it is the only way a null can be claimed. p is the
+    larger of the two one-sided p-values; small means equivalent.
+    """
+    if margin <= 0:
+        raise ValueError("margin must be positive")
+    if len(a) != len(b) or len(a) < 2:
+        raise ValueError("need two cells with the same, at least two, seeds")
+    diff = a - b
+    sem = diff.std(ddof=1) / np.sqrt(len(diff))
+    df = len(diff) - 1
+    if sem == 0:  # every seed gave the same difference: no spread to test against
+        return {
+            "p": 0.0 if abs(diff.mean()) < margin else 1.0,
+            "margin": margin,
+            "df": df,
+        }
+    p_lower = float(stats.t.sf((diff.mean() + margin) / sem, df))  # H0: mean <= -m
+    p_upper = float(stats.t.cdf((diff.mean() - margin) / sem, df))  # H0: mean >= +m
+    return {"p": max(p_lower, p_upper), "margin": margin, "df": df}
+
+
+def bootstrap_equivalent(boot: np.ndarray, margin: float) -> dict:
+    """The 90% percentile interval of the difference sits inside +/- margin.
+
+    The interval-inclusion form of TOST at alpha = 0.05, over test memes
+    instead of seeds, so it carries the test-set noise the seed test omits.
+    """
+    low, high = (float(x) for x in np.percentile(boot, [5, 95]))
+    return {"low90": low, "high90": high, "equivalent": low > -margin and high < margin}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--a", type=Path, required=True)
@@ -56,6 +91,12 @@ def main() -> None:
     parser.add_argument("--metric", default="macro_f1")
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--margin",
+        type=float,
+        default=None,
+        help="equivalence margin in points; adds TOST over seeds and over memes",
+    )
     args = parser.parse_args()
 
     runs_a, runs_b = load_cell(args.a), load_cell(args.b)
@@ -79,6 +120,14 @@ def main() -> None:
         f"t({seed_test['df']}) p = {seed_test['p']:.4f}"
     )
 
+    if args.margin is not None:
+        tost = tost_over_seeds(a, b, args.margin)
+        print(
+            f"  TOST within +/-{args.margin:g}: p = {tost['p']:.4f} "
+            f"({'equivalent' if tost['p'] < 0.05 else 'NOT shown equivalent'} "
+            "at 0.05, test set treated as the truth)"
+        )
+
     if args.metric != "macro_f1":
         print("\n(the bootstrap over memes is implemented for macro_f1 only)")
         return
@@ -100,6 +149,14 @@ def main() -> None:
     )
     verdict = "excludes" if (low > 0 or high < 0) else "INCLUDES"
     print(f"  the interval {verdict} zero")
+    if args.margin is not None:
+        eq = bootstrap_equivalent(boot, args.margin)
+        print(
+            f"  90% interval [{eq['low90']:+.2f}, {eq['high90']:+.2f}] vs margin "
+            f"+/-{args.margin:g}: "
+            f"{'equivalent' if eq['equivalent'] else 'NOT shown equivalent'} "
+            "(over test memes)"
+        )
 
 
 if __name__ == "__main__":
