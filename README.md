@@ -5,6 +5,10 @@ benchmark, and a place to test a fix for one of the limitations its authors
 name.
 
 **Status: a variance probe and one pre-registered experiment, both reported. See `docs/variance-probe.md` and `docs/knowledge-results.md`.**
+Those used a small head on frozen features, which is not the paper's model.
+DORA itself is being reproduced so that later results have a base to be measured
+against: the plan is `docs/dora-reproduction-plan.md` and the way to run it on a
+GPU is `docs/dora-kaggle.md`. **No DORA result exists yet.**
 Nothing in this repository claims a number about any model. When results exist
 they will be added with the commit that produced them.
 

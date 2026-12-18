@@ -50,6 +50,17 @@ Conventions for this repository. Each exists because breaking it costs something
 - **Result directories are keyed by everything that varies**: task, encoder,
   fusion, and class weighting. Leaving one out lets two variants overwrite each
   other's seed files, and a summary then averages whichever happened to be there.
+- **DORA is the one path that fine-tunes an encoder, and it is kept apart.**
+  `src/dora/` imports torch only, so CI runs it against stand-in encoders;
+  `src/dora/encoders.py` is the one file that imports `transformers`, and
+  `scripts/train_dora.py` reaches it through a wrapper that imports on call (a
+  wrapper, so a test can replace it without a download).
+- **The authors' code has no licence file: read it, do not copy it.** `src/dora/`
+  is written from the paper and from what their script does, and
+  `docs/dora-reproduction-plan.md` lists each behaviour with where it was seen.
+- **A DORA result cell is named by every setting that is not the default**
+  (`released+epochs=1`), and a smoke run (`--limit`) writes under `runs/smoke/`.
+  A shortened run must not become another seed of the twenty-epoch cell.
 - **Training must not import an encoder.** `src/train.py` reads tensors only.
   An import of `transformers` at module scope breaks test *collection*, which is
   worse than a failing test: the tests silently do not run.
