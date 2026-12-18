@@ -198,3 +198,46 @@ Reading rules, fixed now:
 The baseline's seed-0 result on task 1 was reproduced bit for bit by the code
 that adds the knowledge input (same epoch, same macro F1, probabilities equal),
 which is what allows its earlier seeds to stand.
+
+## Amendment 4: looking for a better name extractor, protocol fixed first
+
+Written after the first experiment was reported and before any candidate was
+run. It is a search for an extractor that passes the Amendment 1 rule (strict
+precision of at least 50% on a fresh random sample), not a new experiment.
+
+**Candidates, chosen on documentation and not on output.** An extractor is
+considered only if its card states its licence and its labels, because the
+first one's undocumented `LABEL_0..6` was exactly what made its output silently
+wrong.
+
+| id | model | licence | labels |
+| --- | --- | --- | --- |
+| C2 | `urchade/gliner_multi-v2.1`, zero-shot, prompts person / organization / location | Apache-2.0 | given by the prompt |
+| C3 | `saiful9379/BanglaNER_BERT` (BanglaBERT, BILOU) | MIT | PER only, in the card |
+
+Not considered: `celloscopeai/celloscope-28000-ner-banglabert-finetuned` and
+`Kowsher/bert-base-bangla-ner`, whose cards give neither licence, training data
+nor labels. C1 is the original checkpoint, already measured at 18.3%.
+
+**Protocol.** All candidates run over the same 640 validation captions, with no
+labels used, at a threshold fixed now: score >= 0.5 for both.
+
+1. Screen: 40 spans per candidate, drawn at random, judged as before (C, P, X).
+   A candidate with a strict point estimate below 50% is dropped.
+2. Confirm: for any candidate that passes the screen, a **fresh** 60 spans,
+   disjoint from the 40 and drawn after the screen result is known. The gate is
+   strict precision >= 50% on this sample only. Selecting the best of two on the
+   screen is optimistic, which is why the decision rests on the confirmation
+   sample alone.
+3. If nothing passes, the names arm is closed with the three measured numbers
+   and the textual-entity limitation is reported as not addressable with
+   off-the-shelf Bengali extractors, on these captions.
+
+Judged by the same single reader. A gate passed on that basis is a claim to be
+re-checked by a native Bengali reader before it appears in a paper.
+
+**Not pursued, and why.** Naming real people in the images, for example by
+matching faces or by asking CLIP whom a photo shows, would be the most direct
+route to the visual entities the BHM authors mean, but it is face
+identification of real individuals. The images cannot be judged without
+identifying them either. It is left out on purpose.
