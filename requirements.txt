@@ -1,0 +1,17 @@
+torch>=2.2
+# Pinned below 5. The major version changes the image features a CLIP
+# checkpoint produces (5.x defaults to a different image processor), so a
+# feature cache is only valid under the major version that wrote it.
+transformers>=4.40,<5
+sentencepiece>=0.1.99   # XGLM tokenizer
+protobuf>=3.20          # required by the sentencepiece tokenizers
+huggingface_hub>=0.23
+pillow>=10.0
+numpy>=1.24
+scikit-learn>=1.3
+# Declared rather than left to scikit-learn to pull in: scripts import it
+# directly, and a dependency that only arrives transitively breaks the day the
+# package that carried it is dropped.
+scipy>=1.10
+pyyaml>=6.0
+tqdm>=4.66
