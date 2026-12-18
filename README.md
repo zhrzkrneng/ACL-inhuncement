@@ -4,7 +4,7 @@ A multi-seed, test-set-aware re-evaluation of the Bengali Hateful Memes (BHM)
 benchmark, and a place to test a fix for one of the limitations its authors
 name.
 
-**Status: infrastructure and a pre-registered variance probe. No results yet.**
+**Status: infrastructure and a variance probe. No method results yet; the probe says task 2 is too small to resolve a gap, see `docs/variance-probe.md`.**
 Nothing in this repository claims a number about any model. When results exist
 they will be added with the commit that produced them.
 

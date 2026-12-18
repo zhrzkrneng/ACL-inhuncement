@@ -70,3 +70,33 @@ is not evidence of replication.
   separate cell, not a rescue to try if the first one looks bad.
 - Dataset pinned to revision `e42712a5e247ec85117415a63f92b7a08ff4da05`.
 - Seeds 0 to 4. No seed is dropped.
+
+## Result
+
+Run after the rule above was committed; frozen features, `concat` fusion,
+seeds 0 to 4, nothing dropped. Test-set sd is from 2000 bootstrap resamples of
+the test memes. D = 1.96 x sqrt(2) x test-set sd.
+
+| encoder | task | test memes | macro F1 | seed sd | test-set sd | D |
+| --- | --- | --- | --- | --- | --- | --- |
+| CLIP B/32 | task 2 | 266 | 48.11 | 4.17 | 5.10 | 14.1 |
+| CLIP B/32 + XGLM-564M | task 2 | 266 | 48.18 | 3.22 | 4.83 | 13.4 |
+| CLIP B/32 | task 1 | 711 | 67.37 | 1.28 | 1.85 | 5.1 |
+| CLIP B/32 + XGLM-564M | task 1 | 711 | 66.90 | 1.99 | 1.87 | 5.2 |
+
+**Decision.** Task 2 has D well above 8 for both encoders, so by the rule task 1
+is the primary task and task 2 is descriptive: intervals are reported, and no
+claim is made about any single class. On task 2 the test-set sd is larger than
+the seed sd, so it is the one quoted.
+
+Two things the rule does not decide but the numbers show:
+
+- On task 1, D is about 5. The paper's reported gain of DORA over ALBEF on that
+  task is +4.8 weighted F1, which is inside the unpaired gap. A paired
+  comparison on the same test memes is tighter than this unpaired figure, so it
+  is not a verdict, but a gain of that size cannot be read off two single runs.
+- Task 2's smallest class has 9 test memes (TS). Its F1 resample sd is 12.6 and
+  13.8 points.
+
+These are frozen-feature heads, not the paper's fine-tuned model. The seed sd of
+a fine-tuned model is not known from this and is likely larger.
