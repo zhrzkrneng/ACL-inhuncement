@@ -271,3 +271,39 @@ than one for a candidate chosen in advance, and is reported as such.
 What C2b can and cannot be: a detector of names written in Latin script. It says
 nothing about names written in Bengali, and 52% of captions have no Latin word
 at all. Even a pass leaves the Bengali-script half of the problem open.
+
+### Amendment 4, outcome: the names arm is closed
+
+| sample | strict precision (95% CI) |
+| --- | --- |
+| C3 BanglaNER_BERT, screen, 40 | 0/40 = 0% (0 to 8.8%) |
+| C2 GLiNER, screen, 40 | 11/40 = 27.5% (16.1 to 42.8%) |
+| C2b Latin-script GLiNER, screen, 40 | 20/40 = 50.0% (35.2 to 64.8%) |
+| **C2b, confirmation, fresh 60** | **17/60 = 28.3% (18.5 to 40.8%)** |
+
+C2b met the screen only at its boundary, then fell on fresh data to a level the
+screen interval already contained. That is the usual regression of a lucky small
+sample, and it is why the decision rests on the confirmation sample alone. It
+fails the 50% gate. No candidate passed, so by the protocol the names arm is
+closed.
+
+What remained wrong at confirmation was common nouns and role words tagged as
+people (`Guy`, `Mom`, `Teacher`, `Student`, `Doctor`, `Batsman`) and generic
+phrases tagged as organisations. What was right was almost entirely well-known
+Latin-script entities (`BJP`, `KKR`, `Chittagong`, `Angelina Jolie`).
+
+Conclusion, limited to what was tested: of the two documented Bengali NER
+checkpoints and one multilingual zero-shot model tried, none gives usable
+named-entity spans on these captions, and the one that works at all works only on
+Latin script, about half of the captions. A fix needs in-domain annotation: a
+few hundred to a few thousand captions labelled by native readers, which is its
+own piece of work and cannot be substituted by a model that was not trained on
+this register.
+
+Reproducibility notes. GLiNER was run in a separate directory, not installed
+into the project environment. Under torch 2.16 with transformers 4.57, importing
+DeBERTa-v2 fails because `torch.jit.script` is absent, so the exploration
+replaced it by the identity function in that one process; scripting is only an
+optimisation, so outputs do not change. GLiNER is therefore not a dependency of
+this repository. The labelled samples are in `docs/data/ner-candidates-sample.json`;
+the labels are one non-native reader's.
