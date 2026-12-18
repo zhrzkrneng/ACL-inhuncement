@@ -241,3 +241,33 @@ matching faces or by asking CLIP whom a photo shows, would be the most direct
 route to the visual entities the BHM authors mean, but it is face
 identification of real individuals. The images cannot be judged without
 identifying them either. It is left out on purpose.
+
+### Amendment 4, screen result and one post-hoc candidate
+
+Screen on 40 random spans each, strict precision (C = real named entity of the
+type given; P = real entity, wrong type or wrong span; X = not an entity):
+
+| candidate | C | P | X | strict |
+| --- | --- | --- | --- | --- |
+| C3 BanglaNER_BERT | 0 | 4 | 36 | 0% |
+| C2 GLiNER multi v2.1 | 11 | 1 | 28 | 27.5% |
+
+Both are below 50% and are dropped under the protocol. All 11 correct C2 spans
+are in Latin script (`Iran`, `Bangabandhu`, `Bangladesh Bank`, `Dettol`); none
+is in Bengali script. Its largest error is English pronouns tagged PER (`I`,
+`you`, `she`, `me`: 10 of the 40).
+
+**C2b is post-hoc.** It was defined after reading that screen, from what it
+showed, so it is not a candidate chosen on documentation. C2b is C2 restricted
+to spans with no Bengali characters, at least 3 characters long, and not made
+only of scikit-learn's `ENGLISH_STOP_WORDS`. The rule was fixed before looking
+at any C2b span. Its coverage on the validation captions is 23.1% (148 of 640),
+above the 15% coverage gate; 47.7% of captions contain a Latin word at all.
+
+C2b gets a new screen on 40 spans disjoint from the ones already read, then the
+same confirmation step on a fresh 60. Being post-hoc, a pass is weaker evidence
+than one for a candidate chosen in advance, and is reported as such.
+
+What C2b can and cannot be: a detector of names written in Latin script. It says
+nothing about names written in Bengali, and 52% of captions have no Latin word
+at all. Even a pass leaves the Bengali-script half of the problem open.
