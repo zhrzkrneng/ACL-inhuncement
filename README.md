@@ -56,9 +56,20 @@ rather than the row counts: every image a CSV row points at must exist, and task
 One discrepancy to know about. The paper says 7,532 memes were collected, 299
 removed in filtering, and 85 more discarded while labelling, leaving **7,148**.
 The released CSVs hold 7,109 distinct memes (5,758 + 640 + 711). The 39 missing
-are not explained by anything in the paper's text that I found. No image name is
-shared between splits; I could not check near-duplicate *images* without
-comparing pixels, which this repository does not yet do.
+are not explained by anything in the paper's text that I found.
+
+No image file name is shared between splits, but file names are not memes: the
+same meme collected from two pages gets two names. Comparing CLIP image features
+(`python -m scripts.check_leakage`), **5 of 711 test memes (0.7%)** and 3 of 640
+validation memes have a training image at cosine similarity >= 0.99, 3 of those
+test memes among task 2's 266. The captions are identical after normalising
+whitespace and case for 2 of the 5 test pairs; the other three differ by
+spacing or a spelling variant, which looks like OCR or typing differences
+rather than a different meme. One pair carries **different labels**: `KAM (121)`
+is hateful in test and its twin `KAM (152)` is not hateful in train, an image
+similarity of 1.0000. The threshold is a heuristic and the check is at the level
+of one encoder's features, not of pixels, so this is a lower bound on
+duplication and not a count of it.
 
 ## Layout
 
