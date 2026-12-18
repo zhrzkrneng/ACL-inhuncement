@@ -11,6 +11,8 @@ import yaml
 ENCODER_KINDS = ("clip", "split")
 SELECT_METRICS = ("macro_f1", "weighted_f1", "accuracy")
 CLASS_WEIGHTINGS = ("none", "balanced")
+KNOWLEDGE = ("none", "objects", "person", "nonperson")
+KNOWLEDGE_CONTROLS = ("none", "shuffled")
 
 
 @dataclass
@@ -42,6 +44,10 @@ class ModelConfig:
     pre_output_dim: int = 1024
     num_pre_output_layers: int = 1
     dropout: float = 0.1
+    # External knowledge from the cached object detections, see
+    # docs/knowledge-plan.md. "none" leaves the model exactly as it was.
+    knowledge: str = "none"  # none | objects | person | nonperson
+    knowledge_control: str = "none"  # none | shuffled
 
 
 @dataclass
@@ -67,6 +73,7 @@ class DataConfig:
     task: str = "task1"  # task1: hateful or not | task2: who is targeted
     root: Path = Path("data/bhm")
     feature_root: Path = Path("features")
+    entities_dir: Path = Path("features/bhm/entities")
     train_split: str = "train"
     val_split: str = "valid"
     test_split: str = "test"
@@ -128,6 +135,17 @@ def validate(config: Config) -> None:
             f"train.select_metric {config.train.select_metric!r}, "
             f"expected one of {SELECT_METRICS}"
         )
+    if config.model.knowledge not in KNOWLEDGE:
+        raise ValueError(
+            f"model.knowledge {config.model.knowledge!r}, expected one of {KNOWLEDGE}"
+        )
+    if config.model.knowledge_control not in KNOWLEDGE_CONTROLS:
+        raise ValueError(
+            f"model.knowledge_control {config.model.knowledge_control!r}, "
+            f"expected one of {KNOWLEDGE_CONTROLS}"
+        )
+    if config.model.knowledge_control != "none" and config.model.knowledge == "none":
+        raise ValueError("knowledge_control needs a knowledge variant to permute")
     if config.train.class_weighting not in CLASS_WEIGHTINGS:
         raise ValueError(
             f"train.class_weighting {config.train.class_weighting!r}, "

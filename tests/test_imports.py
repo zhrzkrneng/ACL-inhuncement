@@ -101,6 +101,7 @@ def test_training_and_scripts_import_without_transformers():
         "src.data.features",
         "src.data.bhm",
         "src.data.entities",
+        "src.data.knowledge",
         "src.utils.pooling",
         "scripts.extract_features",
         "scripts.extract_entities",

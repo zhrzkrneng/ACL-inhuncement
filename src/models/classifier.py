@@ -22,6 +22,7 @@ class MemeClassifier(nn.Module):
         image_dim: int,
         text_dim: int,
         num_classes: int,
+        knowledge_dim: int = 0,
     ) -> None:
         super().__init__()
         if num_classes < 2:
@@ -32,8 +33,15 @@ class MemeClassifier(nn.Module):
         self.text_projection = nn.Linear(text_dim, config.projection_dim)
         self.fusion = CrossModalFusion(config.fusion)
 
-        layers: list[nn.Module] = []
+        # Built only when there is knowledge, so a model without it consumes
+        # the random stream exactly as before and old seeds reproduce.
+        self.knowledge_projection: nn.Linear | None = None
         in_dim = fused_dim(config.fusion, config.projection_dim)
+        if knowledge_dim:
+            self.knowledge_projection = nn.Linear(knowledge_dim, config.projection_dim)
+            in_dim += config.projection_dim
+
+        layers: list[nn.Module] = []
         for _ in range(config.num_pre_output_layers):
             layers += [
                 nn.Linear(in_dim, config.pre_output_dim),
@@ -45,11 +53,19 @@ class MemeClassifier(nn.Module):
         self.output = nn.Linear(in_dim, num_classes)
 
     def forward(
-        self, image_features: torch.Tensor, text_features: torch.Tensor
+        self,
+        image_features: torch.Tensor,
+        text_features: torch.Tensor,
+        knowledge: torch.Tensor | None = None,
     ) -> torch.Tensor:
         image = self.image_projection(image_features)
         text = self.text_projection(text_features)
-        return self.output(self.pre_output(self.fusion(image, text)))
+        fused = self.fusion(image, text)
+        if self.knowledge_projection is not None:
+            if knowledge is None or knowledge.shape[-1] == 0:
+                raise ValueError("this model was built with knowledge but got none")
+            fused = torch.cat([fused, self.knowledge_projection(knowledge)], dim=-1)
+        return self.output(self.pre_output(fused))
 
     def trainable_parameters(self) -> int:
         return sum(p.numel() for p in self.parameters() if p.requires_grad)

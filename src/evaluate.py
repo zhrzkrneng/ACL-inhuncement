@@ -18,8 +18,10 @@ def predict(
     labels: list[np.ndarray] = []
     probabilities: list[np.ndarray] = []
 
-    for image_features, text_features, batch_labels in loader:
-        logits = model(image_features.to(device), text_features.to(device))
+    for image_features, text_features, knowledge, batch_labels in loader:
+        logits = model(
+            image_features.to(device), text_features.to(device), knowledge.to(device)
+        )
         probabilities.append(torch.softmax(logits, dim=-1).cpu().numpy())
         labels.append(batch_labels.numpy())
 

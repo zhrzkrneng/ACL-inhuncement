@@ -15,7 +15,8 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-from .config import Config, load_config
+from .config import Config, load_config, validate
+from .data import knowledge
 from .data.bhm import DATASET_REVISION, class_names, label_map
 from .data.features import FeatureDataset
 from .evaluate import evaluate, predict
@@ -34,7 +35,7 @@ def build_datasets(config: Config) -> dict[str, FeatureDataset]:
         "val": config.data.val_split,
         "test": config.data.test_split,
     }
-    return {
+    datasets = {
         key: FeatureDataset(
             config.feature_dir,
             split,
@@ -43,6 +44,18 @@ def build_datasets(config: Config) -> dict[str, FeatureDataset]:
         )
         for key, split in splits.items()
     }
+    if config.model.knowledge != "none":
+        for key, split in splits.items():
+            datasets[key].set_knowledge(
+                knowledge.matrix(
+                    config.data.entities_dir,
+                    split,
+                    datasets[key].uids,
+                    config.model.knowledge,
+                    config.model.knowledge_control,
+                )
+            )
+    return datasets
 
 
 def class_weights(
@@ -85,6 +98,7 @@ def train_and_keep(config: Config) -> tuple[nn.Module, dict]:
         datasets["train"].image_dim,
         datasets["train"].text_dim,
         num_classes=len(names),
+        knowledge_dim=datasets["train"].knowledge_dim,
     ).to(device)
     print(
         f"task={config.data.task} classes={names} fusion={config.model.fusion} "
@@ -112,11 +126,13 @@ def train_and_keep(config: Config) -> tuple[nn.Module, dict]:
     for epoch in range(1, config.train.epochs + 1):
         model.train()
         running = 0.0
-        for image_features, text_features, labels in tqdm(
+        for image_features, text_features, extra, labels in tqdm(
             train_loader, desc=f"epoch {epoch}/{config.train.epochs}", leave=False
         ):
             optimizer.zero_grad(set_to_none=True)
-            logits = model(image_features.to(device), text_features.to(device))
+            logits = model(
+                image_features.to(device), text_features.to(device), extra.to(device)
+            )
             loss = criterion(logits, labels.to(device))
             loss.backward()
             if config.train.grad_clip:
@@ -164,9 +180,14 @@ def cell_name(config: Config) -> str:
     would land on the unweighted run's seed files and the summary would average
     whichever happened to be there.
     """
-    if config.train.class_weighting == "none":
-        return config.model.fusion
-    return f"{config.model.fusion}-{config.train.class_weighting}"
+    name = config.model.fusion
+    if config.model.knowledge != "none":
+        name += f"+{config.model.knowledge}"
+        if config.model.knowledge_control != "none":
+            name += f"-{config.model.knowledge_control}"
+    if config.train.class_weighting != "none":
+        name += f"-{config.train.class_weighting}"
+    return name
 
 
 def result_dir(config: Config) -> Path:
@@ -191,6 +212,13 @@ def write_result(config: Config, payload: dict) -> Path:
                 "encoder": config.encoder.name,
                 "fusion": config.model.fusion,
                 "class_weighting": config.train.class_weighting,
+                "knowledge": config.model.knowledge,
+                "knowledge_control": config.model.knowledge_control,
+                "knowledge_source": (
+                    knowledge.provenance(config.data.entities_dir)
+                    if config.model.knowledge != "none"
+                    else None
+                ),
                 "select_metric": config.train.select_metric,
                 "epochs": config.train.epochs,
                 "best_epoch": payload["best_epoch"],
@@ -216,6 +244,8 @@ def main() -> None:
     parser.add_argument("--fusion", help="override the config fusion variant")
     parser.add_argument("--task", help="override the config task")
     parser.add_argument("--class-weighting", help="none | balanced")
+    parser.add_argument("--knowledge", help="none | objects | person | nonperson")
+    parser.add_argument("--knowledge-control", help="none | shuffled")
     parser.add_argument("--epochs", type=int, help="override the epoch count")
     args = parser.parse_args()
 
@@ -230,6 +260,11 @@ def main() -> None:
         config.train.class_weighting = args.class_weighting
     if args.epochs is not None:
         config.train.epochs = args.epochs
+    if args.knowledge is not None:
+        config.model.knowledge = args.knowledge
+    if args.knowledge_control is not None:
+        config.model.knowledge_control = args.knowledge_control
+    validate(config)
 
     _, payload = train_and_keep(config)
     print(f"wrote {write_result(config, payload)}")

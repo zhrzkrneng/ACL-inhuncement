@@ -236,6 +236,9 @@ class FeatureDataset(Dataset):
         self.labels: torch.Tensor = torch.tensor(
             [labels[uid] for uid in self.uids], dtype=torch.long
         )
+        # Zero-width until set_knowledge is called, so one code path serves
+        # runs with and without it: the model ignores a width of zero.
+        self.knowledge: torch.Tensor = torch.zeros(len(self.uids), 0)
 
     @property
     def image_dim(self) -> int:
@@ -245,6 +248,19 @@ class FeatureDataset(Dataset):
     def text_dim(self) -> int:
         return int(self.text_features.shape[1])
 
+    @property
+    def knowledge_dim(self) -> int:
+        return int(self.knowledge.shape[1])
+
+    def set_knowledge(self, values) -> None:
+        """Attach one row per meme, in the order of `self.uids`."""
+        tensor = torch.as_tensor(values, dtype=torch.float32)
+        if tensor.ndim != 2 or tensor.shape[0] != len(self.uids):
+            raise ValueError(
+                f"knowledge must be {len(self.uids)} x d, got {tuple(tensor.shape)}"
+            )
+        self.knowledge = tensor
+
     def __len__(self) -> int:
         return len(self.labels)
 
@@ -252,5 +268,6 @@ class FeatureDataset(Dataset):
         return (
             self.image_features[index],
             self.text_features[index],
+            self.knowledge[index],
             self.labels[index],
         )
