@@ -67,3 +67,48 @@ it says that, with these two off-the-shelf extractors, this limitation does not
 move a frozen head by an amount that can be seen. It does not say the
 limitation is unimportant for a model that is fine-tuned or has better
 extractors.
+
+## Amendment 1: the coverage gate was the wrong gate
+
+Made after looking at the validation captions and before any model was trained
+on entity features. No outcome of the experiment had been seen.
+
+**What was seen.** The name extractor fires on 452 of 640 validation memes
+(70.6%), so the stage-0 gate above would pass. But a gate on coverage cannot
+tell a working extractor from one that tags ordinary words. I read a random
+sample of 60 spans (`docs/data/ner-precision-sample.json`) and labelled each:
+C a real named entity of the type given, P a real entity of the wrong type or a
+span far too long, X not a named entity.
+
+| | n | share | 95% CI (Wilson) |
+| --- | --- | --- | --- |
+| C | 11 | 18.3% | 10.6 to 29.9% |
+| C + P | 18 | 30.0% | 19.9 to 42.5% |
+
+By type, C was PER 4 of 11, LOC 6 of 25 and ORG 1 of 24. The model's own score
+does not help: 5 of 20 spans at score >= 0.9 were C, 6 of 40 below. Typical
+errors are ordinary words tagged as places or organisations (`ভার্সিটিতে`,
+"at university"; `সুন্দরী`, "pretty"; `ক্রিকেট`, "cricket"; English `Syllabus`).
+
+**Caveat on the labels.** One reader, not blind, not a native speaker, so a
+disagreement with a native reader is likely on the borderline cases. The
+direction is not borderline: at least two thirds of the spans are not entities.
+
+**Decision.** This criterion is set after seeing the number, so it is a
+decision and not a test. Features that are mostly noise are not external
+knowledge, and a null from them would say nothing about the question. So:
+
+- A modality goes forward only if its extractor reaches a strict precision of
+  at least 50% on a fresh random sample of 60, drawn after any change to the
+  extractor and never used to tune it.
+- **Names fail this at 18.3%.** The names arm is not run. Replacing the model is
+  allowed, but only through the rule above.
+- **Objects have not been checked.** COCO detectors on memes (cartoons, text
+  overlays, screenshots) may fail the same way. They get the same check, on
+  images, before any training.
+
+Also fixed on the way, in `scripts/extract_entities.py`: the checkpoint's labels
+are `LABEL_0` to `LABEL_6` and are mapped to the WikiANN order, and the
+tokenizer's offsets cut Bengali words, so spans are snapped to whole words.
+Before the second fix, 108 of 150 captions had a "name" that was a single
+character.
