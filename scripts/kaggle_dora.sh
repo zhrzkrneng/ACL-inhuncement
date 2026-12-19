@@ -21,6 +21,12 @@ python - <<'PY'
 import torch, transformers
 print("torch", torch.__version__, "| transformers", transformers.__version__)
 assert int(transformers.__version__.split(".")[0]) < 5, "transformers 5.x changes CLIP image features"
+# Building the XGLM tokenizer imports this; a sentencepiece/protobuf mismatch
+# would otherwise surface only after the data download, at the first model load.
+try:
+    from sentencepiece import sentencepiece_model_pb2  # noqa: F401
+except Exception as error:
+    raise SystemExit(f"sentencepiece does not match protobuf ({type(error).__name__}); see requirements-dora.txt")
 if not torch.cuda.is_available():
     raise SystemExit("no GPU: turn on a GPU accelerator in the notebook settings")
 print("GPU:", torch.cuda.get_device_name(0),
