@@ -1,11 +1,12 @@
 """scripts/train_dora.py end to end, with stand-in encoders in place of a download."""
 
 import json
+import sys
 
 import numpy as np
 import pytest
 
-from scripts import train_dora
+from scripts import summarise, train_dora
 from scripts._cells import load_cell, load_predictions
 from src.data.bhm import Record
 from tests.dora_helpers import FakeTokenizer, TinyImage, TinyText
@@ -130,3 +131,72 @@ def test_any_changed_setting_gets_its_own_cell():
 def test_print_cell_prints_the_folder_and_trains_nothing(capsys):
     assert train_dora.main(["--task", "task2", "--epochs", "5", "--print-cell"]) is None
     assert capsys.readouterr().out.strip() == "runs/bhm/task2/dora/released+epochs=5"
+
+
+def test_one_run_reports_the_other_selections_beside_the_primary(
+    bhm_root, tmp_path, stand_in_encoders
+):
+    path = train_dora.main(args(bhm_root, tmp_path))
+    result = json.loads(path.read_text())
+    assert result["select_metric"] == "accuracy"  # the primary is unchanged
+    assert set(result["secondary_selection"]) == {"weighted_f1", "macro_f1"}
+    for chosen in result["secondary_selection"].values():
+        assert 1 <= chosen["best_epoch"] <= 2
+        assert {"accuracy", "macro_f1", "weighted_f1"} <= set(chosen["test"])
+        assert {"accuracy", "macro_f1", "weighted_f1"} <= set(chosen["val"])
+    saved = np.load(path.with_suffix(".preds.npz"))
+    assert saved["probabilities__weighted_f1"].shape == saved["probabilities"].shape
+    assert "probabilities__macro_f1" in saved
+
+
+def test_the_other_selections_do_not_change_where_a_seed_is_filed(bhm_root, tmp_path):
+    with_both = cell(bhm_root, tmp_path)
+    none = cell(bhm_root, tmp_path, "--also-select")
+    assert with_both == none
+    assert train_dora.parse(["--task", "task1"]).also_select == [
+        "weighted_f1",
+        "macro_f1",
+    ]
+
+
+def test_asking_for_no_other_selection_gives_none(
+    bhm_root, tmp_path, stand_in_encoders
+):
+    path = train_dora.main(args(bhm_root, tmp_path, "--also-select"))
+    assert json.loads(path.read_text())["secondary_selection"] == {}
+    assert "probabilities__macro_f1" not in np.load(path.with_suffix(".preds.npz"))
+
+
+def run_summary(folder, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["summarise", str(folder)])
+    summarise.main()
+    return capsys.readouterr().out
+
+
+def test_the_summary_prints_each_selection_with_its_epochs(
+    bhm_root, tmp_path, stand_in_encoders, monkeypatch, capsys
+):
+    for seed in ("0", "1"):
+        train_dora.main(args(bhm_root, tmp_path, "--seed", seed))
+    capsys.readouterr()
+    out = run_summary(cell(bhm_root, tmp_path), monkeypatch, capsys)
+    assert "selected on val accuracy" in out
+    assert "selected on val macro_f1 instead" in out
+    assert "selected on val weighted_f1 instead" in out
+    assert out.count("test metric") == 3  # the primary and the two others
+
+
+def test_a_seed_from_before_the_other_selections_is_left_out_of_them(
+    bhm_root, tmp_path, stand_in_encoders, monkeypatch, capsys
+):
+    first = train_dora.main(args(bhm_root, tmp_path, "--seed", "0"))
+    train_dora.main(args(bhm_root, tmp_path, "--seed", "1"))
+    old = json.loads(first.read_text())
+    del old["secondary_selection"]  # what a seed written before them looks like
+    first.write_text(json.dumps(old))
+    capsys.readouterr()
+    out = run_summary(cell(bhm_root, tmp_path), monkeypatch, capsys)
+    assert "(2 seeds: [0, 1])" in out  # still counted in the primary
+    assert "instead" not in out  # and no mean over fewer seeds is printed
+    assert "seeds [0] were written before" in out
+    assert out.count("test metric") == 1

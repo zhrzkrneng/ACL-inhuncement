@@ -17,6 +17,14 @@ Conventions for this repository. Each exists because breaking it costs something
   published measure, is reported alongside, not substituted for it.
 - **Select on validation, read the test split once**, at the end, with the
   selected weights.
+- **Accuracy as a selection metric picks the majority-class epoch when classes
+  are imbalanced.** DORA on task 2, seed 0, chose epoch 1 because an all-TI
+  predictor scores 79.7% validation accuracy, and every test meme was then
+  predicted TI (macro F1 21.02). A DORA run therefore keeps the best epoch for
+  accuracy, weighted F1 and macro F1 from one training run and reports all
+  three; the test split is read once per distinct selected epoch, after training
+  (`docs/dora-reproduction-plan.md`, amendment 1). Check the per-epoch history
+  (`history` in `seed*.json`) before reading any number from a single epoch.
 - **A statistic is computed from raw values**, never from the rounded ones a
   table prints.
 - **Synthetic-data numbers are not results.** Tests train on features that are

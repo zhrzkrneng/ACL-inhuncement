@@ -45,7 +45,14 @@ def scripted_metrics(score):
 
 def test_payload_has_what_the_downstream_scripts_read(bhm_root):
     payload, (_, _, test) = run(bhm_root)
-    assert set(payload) == {"metrics", "best_epoch", "history", "predictions"}
+    assert set(payload) == {
+        "metrics",
+        "best_epoch",
+        "history",
+        "predictions",
+        "secondary",
+    }
+    assert payload["secondary"] == {}  # nothing extra unless asked for
     assert 1 <= payload["best_epoch"] <= 3 and len(payload["history"]) == 3
     p = payload["predictions"]
     assert p["probabilities"].shape == (12, 2)
@@ -194,3 +201,147 @@ def test_a_killed_write_leaves_no_half_checkpoint(bhm_root, tmp_path, monkeypatc
     with pytest.raises(Crash):
         run(bhm_root, epochs=3, ckpt=tmp_path / "ck")
     torch.load(tmp_path / "ck" / "last.pt", weights_only=True)  # still readable
+
+
+# --- several selections from one training run --------------------------------
+#
+# The first real task-2 seed picked epoch 1 on validation accuracy: that epoch
+# predicted the majority class for every meme, which scores 79.7% accuracy on
+# validation and 0.22 macro F1, and no later epoch beat it on accuracy while
+# several had macro F1 above 0.4. These tests script that shape.
+
+COLLAPSE_THEN_LEARN = [
+    # (accuracy, macro F1, weighted F1)
+    (0.80, 0.22, 0.71),  # all one class: the highest accuracy
+    (0.70, 0.40, 0.74),
+    (0.75, 0.47, 0.78),  # the best weighted F1
+    (0.74, 0.49, 0.76),  # the best macro F1
+]
+
+
+def fingerprint(model):
+    return round(sum(p.sum().item() for p in model.parameters() if p.requires_grad), 6)
+
+
+def scripted_selection(monkeypatch, scores):
+    """Validation returns `scores` in turn. Test returns probabilities that all
+    equal a fingerprint of the weights in the model at that moment, so a test can
+    say which epoch's weights were being evaluated. Returns the log."""
+    queue = list(scores)
+    log = {"calls": [], "epoch_fingerprints": []}
+
+    def fake(model, loader, settings, device, loss_fn):
+        is_test = loader.dataset.records[0].uid.startswith("test")
+        log["calls"].append("test" if is_test else "valid")
+        if is_test:
+            probabilities = np.full((12, 2), fingerprint(model))
+            return scripted_metrics(0.5), np.zeros(12, int), probabilities, 0.0
+        accuracy, macro, weighted = queue.pop(0)
+        log["epoch_fingerprints"].append(fingerprint(model))
+        metrics = Metrics(accuracy, macro, weighted, float("nan"))
+        return metrics, np.zeros(8, int), np.full((8, 2), 0.5), 0.0
+
+    monkeypatch.setattr(engine, "evaluate", fake)
+    return log
+
+
+def test_each_selection_gets_the_epoch_it_prefers(bhm_root, monkeypatch):
+    scripted_selection(monkeypatch, COLLAPSE_THEN_LEARN)
+    payload, _ = run(bhm_root, epochs=4, also_select=("weighted_f1", "macro_f1"))
+    assert payload["best_epoch"] == 1  # the primary is still accuracy
+    assert payload["secondary"]["weighted_f1"]["best_epoch"] == 3
+    assert payload["secondary"]["macro_f1"]["best_epoch"] == 4
+    assert payload["secondary"]["macro_f1"]["val"].macro_f1 == 0.49
+
+
+def test_each_selection_is_tested_with_its_own_epochs_weights(bhm_root, monkeypatch):
+    log = scripted_selection(monkeypatch, COLLAPSE_THEN_LEARN)
+    payload, _ = run(bhm_root, epochs=4, also_select=("weighted_f1", "macro_f1"))
+    seen = log["epoch_fingerprints"]
+    assert len(set(seen)) == 4  # the weights really differ between epochs
+    primary = payload["predictions"]["probabilities"][0, 0]
+    assert primary == pytest.approx(seen[0])
+    weighted = payload["secondary"]["weighted_f1"]["probabilities"][0, 0]
+    assert weighted == pytest.approx(seen[2])
+    macro = payload["secondary"]["macro_f1"]["probabilities"][0, 0]
+    assert macro == pytest.approx(seen[3])
+
+
+def test_the_test_split_is_read_once_per_distinct_epoch_and_only_at_the_end(
+    bhm_root, monkeypatch
+):
+    scores = [(0.8, 0.2, 0.7), (0.7, 0.4, 0.8), (0.6, 0.5, 0.8), (0.5, 0.3, 0.6)]
+    log = scripted_selection(monkeypatch, scores)
+    # accuracy -> epoch 1, weighted F1 -> epoch 2 (earliest of a tie), macro F1 -> 3
+    run(bhm_root, epochs=4, also_select=("weighted_f1", "macro_f1"))
+    assert log["calls"] == ["valid"] * 4 + ["test"] * 3
+
+
+def test_two_selections_that_agree_share_one_test_evaluation(bhm_root, monkeypatch):
+    scores = [(0.8, 0.2, 0.7), (0.7, 0.5, 0.8), (0.6, 0.4, 0.6)]
+    log = scripted_selection(monkeypatch, scores)
+    payload, _ = run(bhm_root, epochs=3, also_select=("weighted_f1", "macro_f1"))
+    assert log["calls"] == ["valid"] * 3 + ["test"] * 2  # epochs 1 and 2
+    assert payload["secondary"]["weighted_f1"]["best_epoch"] == 2
+    assert payload["secondary"]["macro_f1"]["best_epoch"] == 2
+    assert np.array_equal(
+        payload["secondary"]["weighted_f1"]["probabilities"],
+        payload["secondary"]["macro_f1"]["probabilities"],
+    )
+
+
+def test_the_primary_metric_is_not_repeated_among_the_others():
+    settings = Settings(
+        task="task1",
+        class_names=("a", "b"),
+        select="weighted_f1",
+        also_select=("weighted_f1", "accuracy", "accuracy"),
+    )
+    assert settings.selections == ("weighted_f1", "accuracy")
+    with pytest.raises(ValueError, match="also_select"):
+        Settings(task="task1", class_names=("a", "b"), also_select=("auc",))
+
+
+def test_best_weights_are_kept_on_disk_and_the_scratch_is_removed(
+    bhm_root, monkeypatch, tmp_path
+):
+    import tempfile
+
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(scratch))
+    log = scripted_selection(monkeypatch, COLLAPSE_THEN_LEARN)
+    run(bhm_root, epochs=4, also_select=("weighted_f1", "macro_f1"))
+    assert list(scratch.iterdir()) == []
+    assert log["calls"].count("test") == 3
+
+
+def test_a_resumed_run_with_several_selections_equals_an_uninterrupted_one(
+    bhm_root, tmp_path, monkeypatch
+):
+    both = {"also_select": ("weighted_f1", "macro_f1")}
+    whole, _ = run(bhm_root, epochs=4, lr=1e-2, **both)
+
+    real = crash_on_nth_validation(monkeypatch, 3)  # dies in epoch 3
+    with pytest.raises(Crash):
+        run(bhm_root, epochs=4, lr=1e-2, ckpt=tmp_path / "ck", **both)
+    monkeypatch.setattr(engine, "evaluate", real)
+    resumed, _ = run(bhm_root, epochs=4, lr=1e-2, ckpt=tmp_path / "ck", **both)
+
+    assert resumed["best_epoch"] == whole["best_epoch"]
+    for metric in ("weighted_f1", "macro_f1"):
+        a, b = resumed["secondary"][metric], whole["secondary"][metric]
+        assert a["best_epoch"] == b["best_epoch"]
+        assert np.allclose(a["probabilities"], b["probabilities"], atol=1e-6)
+    assert list((tmp_path / "ck").iterdir()) == []
+
+
+def test_a_checkpoint_made_for_other_selections_is_not_resumed(
+    bhm_root, tmp_path, monkeypatch
+):
+    real = crash_on_nth_validation(monkeypatch, 2)
+    with pytest.raises(Crash):
+        run(bhm_root, epochs=3, ckpt=tmp_path / "ck", also_select=("macro_f1",))
+    monkeypatch.setattr(engine, "evaluate", real)
+    with pytest.raises(ValueError, match="refusing to resume"):
+        run(bhm_root, epochs=3, ckpt=tmp_path / "ck", also_select=("weighted_f1",))

@@ -90,6 +90,46 @@ on a test set of 711 (task 1) or 266 (task 2) memes whose own sampling noise is
 not in the interval. "Consistent" does not establish that the paper's claim of
 +4.8 and +5.2 over ALBEF holds: ALBEF is not run here.
 
+## Amendment 1 (2026-12-19): selection, declared after one seed's validation curve
+
+**What happened.** The first full run was task 2, seed 0, selected on validation
+accuracy as fixed above. It chose epoch 1, and that checkpoint predicts the
+majority class (TI) for every test meme: test accuracy 72.56 is 193/266, macro F1
+21.02 is 84.10/4, weighted F1 61.02 is 193 x 84.10 / 266, and the other three
+classes score 0. The per-epoch validation history shows why. Epoch 1 is the
+all-TI predictor, which scores 79.7% accuracy (192/241) on validation; no later
+epoch beat that on accuracy, although validation macro F1 was 0.40 to 0.49 from
+epoch 6 on, against 0.22 at epoch 1. Training itself learns (train loss 1.26 to
+0.94). Accuracy under this imbalance selects the one epoch that does not use the
+minority classes. The paper says only "validation set performance".
+
+**What this changes, and what it does not.**
+
+- The primary selection stays validation accuracy, as fixed before any run. Its
+  results are reported whatever they are, including for seed 0, which is the
+  collapsed epoch-1 run above.
+- **Two further selections are added, declared before any test number is seen for
+  them:** validation weighted F1 (the paper's own metric) and validation macro F1.
+  They are chosen by a rule, not by looking at which epoch scores well on test:
+  one training run keeps the best epoch for each of the three metrics, and test
+  is evaluated for each selected epoch once, after training. The criterion above
+  is applied to each of the three in the same way.
+- These two are **secondary**. They were added after seeing one seed's validation
+  curve (never a test number for another epoch), so they are a forking path the
+  paper has to say out loud, not a pre-registered analysis. All three are
+  reported for every seed; none is dropped because of how it came out.
+- Seed 0 has to be run again, because no per-epoch checkpoint was kept. The first
+  run's result file is kept beside it as evidence (`first_run_collapsed`).
+- The training runs themselves are unchanged: same settings, same cell. The one
+  new cost is disk, not memory: the weights of each preferred epoch are written
+  to a scratch folder (2.3 GB each, at most three at once).
+
+**What validation numbers cannot say.** The validation macro F1 above is a
+maximum over 20 epochs on 241 memes with 8 to 24 in each minority class, so it
+is biased upward and noisy. It shows that the model learns the minority classes;
+it does not show that the paper's 0.45 macro F1 is reproduced. Only the test
+numbers of the five seeds can.
+
 ## What this does not do
 
 - It does not run ALBEF or any other baseline.

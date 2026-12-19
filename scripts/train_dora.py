@@ -33,6 +33,11 @@ from src.utils.seed import set_seed
 
 VARIANT = "released"
 
+# Reported beside the primary (`--select`, accuracy by default) from the same
+# training run. Not part of the cell name: they change what is reported, not what
+# is trained, and a seed with and without them is the same seed.
+ALSO_SELECT = ("weighted_f1", "macro_f1")
+
 
 def build_encoders():
     # A wrapper, not an inline import: it keeps transformers out of CI's import
@@ -112,6 +117,14 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--max-len", type=int, default=TOKENS)
     p.add_argument("--optimizer", choices=OPTIMIZERS, default="madgrad")
     p.add_argument("--select", choices=SELECT_METRICS, default="accuracy")
+    p.add_argument(
+        "--also-select",
+        nargs="*",
+        choices=SELECT_METRICS,
+        default=list(ALSO_SELECT),
+        help="further selection metrics reported beside --select, from the same "
+        "training run (see docs/dora-reproduction-plan.md, amendment 1)",
+    )
     p.add_argument("--scheduler-step", choices=SCHEDULER_STEPS, default="epoch")
     p.add_argument("--normalisation", choices=list(NORMALISATIONS), default="imagenet")
     p.add_argument("--num-workers", type=int, default=2)
@@ -198,6 +211,7 @@ def main(argv=None) -> Path | None:
         weight_decay=args.weight_decay,
         optimizer=args.optimizer,
         select=args.select,
+        also_select=tuple(args.also_select),
         scheduler_step=args.scheduler_step,
         seed=args.seed,
         ckpt_dir=args.ckpt_dir,
@@ -228,6 +242,14 @@ def main(argv=None) -> Path | None:
                 "knowledge_control": "none",
                 "knowledge_source": None,
                 "select_metric": args.select,
+                "secondary_selection": {
+                    metric: {
+                        "best_epoch": other["best_epoch"],
+                        "val": other["val"].as_dict(),
+                        "test": other["test"].as_dict(),
+                    }
+                    for metric, other in payload["secondary"].items()
+                },
                 "epochs": args.epochs,
                 "best_epoch": payload["best_epoch"],
                 "seed": args.seed,
@@ -261,7 +283,10 @@ def main(argv=None) -> Path | None:
         ),
         encoding="utf-8",
     )
-    np.savez_compressed(out / f"seed{args.seed}.preds.npz", **payload["predictions"])
+    predictions = dict(payload["predictions"])
+    for metric, other in payload["secondary"].items():
+        predictions[f"probabilities__{metric}"] = other["probabilities"]
+    np.savez_compressed(out / f"seed{args.seed}.preds.npz", **predictions)
     print(f"wrote {result_path}")
     return result_path
 
