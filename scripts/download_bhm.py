@@ -5,17 +5,23 @@
 The corpus is MIT licensed, so unlike most hateful-meme data it may be fetched
 directly. It is still kept out of version control (see .gitignore).
 
-The corpus is about 7,700 small files, and every one asks the Hub for its own
-read token, so a shared address (a free Colab notebook, for instance) gets
-HTTP 429 part-way through. Two things help: set ``HF_TOKEN`` to a free
-read-only token, which gives the account its own, higher limit, and keep the
-worker count low. A 429 is also retried with a growing pause; the download
-resumes, because files already on disk are not fetched again.
+The corpus is about 7,700 small files. The Hub meters three kinds of request
+separately, per five minutes: on a free account 1,000 for its API and 5,000 for
+"resolvers" (the /resolve/ file URLs). The Xet download path asks the API for a
+fresh token for every file, so it reaches the 1,000 limit after about a thousand
+files and answers HTTP 429. Plain resolver downloads avoid that bucket, which is
+what the Hub's own rate-limit page advises, so Xet is switched off here unless
+the caller already chose. Set ``HF_TOKEN`` as well: an anonymous address (a free
+Colab notebook) gets lower limits. A 429 that still comes is waited out for the
+time the Hub reports, and the download resumes, because files already on disk
+are not fetched again.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -43,9 +49,21 @@ def is_rate_limited(error: BaseException) -> bool:
     return getattr(response, "status_code", None) == 429
 
 
+def retry_after(error: BaseException, default: float, cap: float = 300.0) -> float:
+    """Seconds the Hub says remain in its window, else ``default``.
+
+    The Hub sends ``RateLimit: "api";r=0;t=123`` with a 429, where ``t`` is the
+    seconds until the window resets.
+    """
+    headers = getattr(getattr(error, "response", None), "headers", None) or {}
+    match = re.search(r";\s*t=(\d+)", str(headers.get("RateLimit", "")))
+    wait = float(match.group(1)) + 1 if match else default
+    return min(wait, cap)
+
+
 def with_backoff(
     call: Callable[[], T],
-    attempts: int = 8,
+    attempts: int = 12,
     pause: float = 30.0,
     cap: float = 300.0,
     sleep: Callable[[float], None] = time.sleep,
@@ -61,7 +79,7 @@ def with_backoff(
         except Exception as error:
             if not is_rate_limited(error) or attempt == attempts:
                 raise
-            wait = min(pause * attempt, cap)
+            wait = retry_after(error, default=min(pause * attempt, cap), cap=cap)
             print(
                 f"rate limited (attempt {attempt}/{attempts}); "
                 f"waiting {wait:.0f}s, then resuming",
@@ -72,6 +90,9 @@ def with_backoff(
 
 
 def download(root: Path, workers: int = 4) -> None:
+    # Read when huggingface_hub is imported, so it has to be set first.
+    # Read when huggingface_hub is imported, so it has to be set first.
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     # Imported here: huggingface_hub is only needed to fetch, not to verify.
     from huggingface_hub import snapshot_download
 

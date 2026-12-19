@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.download_bhm import is_rate_limited, with_backoff
+from scripts import download_bhm
+from scripts.download_bhm import is_rate_limited, retry_after, with_backoff
 
 
 class Fake(Exception):
@@ -61,3 +62,45 @@ def test_giving_up_raises_the_last_rate_limit():
     with pytest.raises(Fake):
         with_backoff(call, attempts=3, sleep=lambda _: None)
     assert calls["n"] == 3
+
+
+def test_the_wait_comes_from_the_hubs_own_header():
+    error = Fake(429)
+    error.response.headers = {"RateLimit": '"api";r=0;t=123'}
+    assert retry_after(error, default=30) == 124
+
+
+def test_without_a_header_the_default_is_used_and_capped():
+    assert retry_after(Fake(429), default=30) == 30
+    error = Fake(429)
+    error.response.headers = {"RateLimit": '"api";r=0;t=9000'}
+    assert retry_after(error, default=30, cap=300) == 300
+
+
+def test_download_avoids_the_per_file_api_token_and_limits_workers(
+    monkeypatch, tmp_path
+):
+    import huggingface_hub
+
+    seen: dict = {}
+    monkeypatch.delenv("HF_HUB_DISABLE_XET", raising=False)
+    monkeypatch.setattr(
+        huggingface_hub, "snapshot_download", lambda **kw: seen.update(kw)
+    )
+    download_bhm.download(tmp_path, workers=3)
+    assert seen["max_workers"] == 3
+    assert seen["local_dir"] == tmp_path
+    import os
+
+    assert os.environ["HF_HUB_DISABLE_XET"] == "1"
+
+
+def test_a_choice_made_by_the_caller_about_xet_is_kept(monkeypatch, tmp_path):
+    import huggingface_hub
+
+    monkeypatch.setenv("HF_HUB_DISABLE_XET", "0")
+    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda **kw: None)
+    download_bhm.download(tmp_path)
+    import os
+
+    assert os.environ["HF_HUB_DISABLE_XET"] == "0"
