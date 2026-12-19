@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import os
+import sys
+import types
+
 import pytest
 
 from scripts import download_bhm
@@ -13,6 +17,13 @@ class Fake(Exception):
         super().__init__(f"HTTP {status}")
         if status is not None:
             self.response = type("R", (), {"status_code": status})()
+
+
+def fake_hub(monkeypatch, snapshot):
+    """Stand in for huggingface_hub, which CI does not install."""
+    module = types.ModuleType("huggingface_hub")
+    module.snapshot_download = snapshot
+    monkeypatch.setitem(sys.modules, "huggingface_hub", module)
 
 
 def flaky(failures: list[Exception], result: str = "done"):
@@ -80,27 +91,17 @@ def test_without_a_header_the_default_is_used_and_capped():
 def test_download_avoids_the_per_file_api_token_and_limits_workers(
     monkeypatch, tmp_path
 ):
-    import huggingface_hub
-
     seen: dict = {}
     monkeypatch.delenv("HF_HUB_DISABLE_XET", raising=False)
-    monkeypatch.setattr(
-        huggingface_hub, "snapshot_download", lambda **kw: seen.update(kw)
-    )
+    fake_hub(monkeypatch, lambda **kw: seen.update(kw))
     download_bhm.download(tmp_path, workers=3)
     assert seen["max_workers"] == 3
     assert seen["local_dir"] == tmp_path
-    import os
-
     assert os.environ["HF_HUB_DISABLE_XET"] == "1"
 
 
 def test_a_choice_made_by_the_caller_about_xet_is_kept(monkeypatch, tmp_path):
-    import huggingface_hub
-
     monkeypatch.setenv("HF_HUB_DISABLE_XET", "0")
-    monkeypatch.setattr(huggingface_hub, "snapshot_download", lambda **kw: None)
+    fake_hub(monkeypatch, lambda **kw: None)
     download_bhm.download(tmp_path)
-    import os
-
     assert os.environ["HF_HUB_DISABLE_XET"] == "0"
