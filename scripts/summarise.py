@@ -17,7 +17,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts._cells import load_cell
+from scripts._cells import load_cell, selections
 
 METRICS = ("accuracy", "macro_f1", "weighted_f1", "auroc")
 
@@ -49,18 +49,13 @@ def main() -> None:
     runs = load_cell(args.cell)
     print(f"{args.cell}  ({len(runs)} seeds: {[r['seed'] for r in runs]})")
     print(f"selected on val {runs[0]['select_metric']}, task {runs[0]['task']}\n")
-    block([run["test"] for run in runs])
-
-    # Other selections from the same training runs, when every seed has them.
-    # A seed trained before they existed has none, and is not mixed in.
-    shared = set.intersection(*(set(r.get("secondary_selection", {})) for r in runs))
-    for metric in sorted(shared):
-        chosen = [run["secondary_selection"][metric] for run in runs]
-        print(
-            f"\n--- the same runs, selected on val {metric} instead "
-            f"(best epochs {[c['best_epoch'] for c in chosen]}) ---\n"
-        )
-        block([c["test"] for c in chosen])
+    for i, (metric, epochs, tests) in enumerate(selections(runs)):
+        if i:
+            print(
+                f"\n--- the same runs, selected on val {metric} instead "
+                f"(best epochs {epochs}) ---\n"
+            )
+        block(tests)
     missing = [r["seed"] for r in runs if not r.get("secondary_selection")]
     if missing and len(missing) < len(runs):
         print(

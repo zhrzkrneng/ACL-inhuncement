@@ -84,6 +84,11 @@ the reproduction is called **consistent** if the paper's weighted F1 lies within
 the mean plus or minus two standard deviations of the five seeds, and **not
 reproduced** otherwise, with the gap reported in both weighted and macro F1.
 
+`python -m scripts.dora_criterion <cell folder>` applies exactly this, from the
+raw per-seed values with the sample standard deviation, to the primary selection
+and to each other selection of amendment 1, and marks the verdict provisional
+below five seeds. It was written before seeds 1 to 4 had run.
+
 This is a coarse screen and is meant to be read as one. With five seeds the
 standard deviation is itself uncertain, and the paper's number is a single run
 on a test set of 711 (task 1) or 266 (task 2) memes whose own sampling noise is

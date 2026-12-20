@@ -39,3 +39,22 @@ def load_predictions(directory: str | Path, seeds: list[int]):
 
 def values(runs: list[dict], metric: str, split: str = "test") -> np.ndarray:
     return np.array([run[split][metric] for run in runs], dtype=float)
+
+
+def selections(runs: list[dict]) -> list[tuple[str, list[int], list[dict]]]:
+    """Every selection the seeds of a cell can be compared on.
+
+    -> [(metric, best epoch per seed, test metrics per seed)], the primary first,
+    then each other selection that **every** seed has. A seed written before the
+    others existed has none, and a mean over fewer seeds would not be comparable
+    with the primary's, so then none of them is returned.
+    """
+    primary = runs[0]["select_metric"]
+    found = [(primary, [r["best_epoch"] for r in runs], [r["test"] for r in runs])]
+    shared = set.intersection(*(set(r.get("secondary_selection", {})) for r in runs))
+    for metric in sorted(shared):
+        chosen = [r["secondary_selection"][metric] for r in runs]
+        found.append(
+            (metric, [c["best_epoch"] for c in chosen], [c["test"] for c in chosen])
+        )
+    return found

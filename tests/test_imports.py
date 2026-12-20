@@ -111,6 +111,7 @@ def test_training_and_scripts_import_without_transformers():
         "scripts.extract_entities",
         "scripts.download_bhm",
         "scripts.summarise",
+        "scripts.dora_criterion",
         "scripts.uncertainty",
         "scripts.compare_cells",
     ]
