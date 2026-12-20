@@ -143,7 +143,13 @@ Measured on the 4-core CPU of the cloud container: one XGLM-564M training step
 at batch 4 and 50 tokens takes about 2.7 s, which makes one task-1 seed about 22
 hours and five seeds about 110, so this is not run there. Optimiser state for
 MADGRAD is three copies of the parameters, so training needs about 11.4 GB for
-weights, gradients and state, plus activations: it fits a 16 GB GPU. **GPU speed
-has not been measured.** Time a short run first
-(`--limit 200 --epochs 1 --log-every 10` prints seconds per step and writes under
-`smoke/`) before committing five seeds.
+weights, gradients and state, plus activations: it fits a 16 GB GPU.
+
+Measured on a free Colab T4 (15.6 GB; torch 2.14.1+cu130, transformers 4.57.6),
+task 2, seed 0, batch 4: **0.36 to 0.38 s per step**, about 200 s per epoch with
+validation, and 4,517 s (75 minutes) for the whole seed, of which about 7 minutes
+are the epochs that wrote a best-epoch state to disk (those epochs took 240 to
+336 s). It fit in memory; the peak was not recorded. Five task-2 seeds are about
+6.3 hours. Task 1 has not been run: by the same arithmetic (28,800 steps) a seed
+is about 3 hours, so five are about 15 to 16 hours. That is an estimate, not a
+measurement.

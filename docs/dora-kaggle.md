@@ -11,8 +11,8 @@ only the mechanics.
   and changes, so read it in your own account rather than trusting a number
   written here. It decides how many seeds you can fit in a week.
 - **Time one short run first.** One XGLM-564M step took about 2.7 s on the
-  container's CPU; the speed on a Kaggle GPU has not been measured. The smoke
-  command below prints seconds per step. Multiply by the steps a full run has
+  container's CPU and 0.36 to 0.38 s on a free Colab T4; a Kaggle GPU has not been
+  measured. The smoke command below prints seconds per step. Multiply by the steps a full run has
   (task 1: 1,440 per epoch x 20 epochs = 28,800, task 2: 530 x 20 = 10,600) and
   add a little for validation. Decide on five seeds only after that number.
 - **Memory.** MADGRAD keeps three extra copies of every weight, so training needs
