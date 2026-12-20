@@ -103,3 +103,92 @@ python -m scripts.uncertainty runs/bhm/task1/dora/released
 
 and the criterion fixed in `docs/dora-reproduction-plan.md` is applied to what
 comes out. Nothing is judged "reproduced" or "not" before that.
+
+## Running on Google Colab instead
+
+This is the route the task-2 seed 0 run took, on a free **T4** (15.6 GB). One
+seed took 4,517 s (about 75 minutes); the other measurements are in
+`docs/dora-reproduction-plan.md`. Task 1 has not been timed on Colab.
+
+Three things differ from Kaggle, and each cost a run once:
+
+- **`/content` is wiped whenever the runtime resets**, and it resets when the GPU
+  type is changed, when the session idles out and when the quota runs out. Code,
+  data and results all live there. Anything worth keeping goes to Google Drive.
+- **The free GPU quota runs out.** When it does, the runtime comes back with
+  `torch ...+cpu` and the launcher stops with `no GPU: turn on a GPU accelerator`.
+  Nothing is wrong with the code; wait for the quota, then choose *Runtime ->
+  Change runtime type -> T4 GPU*. Do not run the training cells on a CPU runtime.
+- **The data folder is relative to the code folder** (`data/bhm`). Fetching the
+  code again creates a new folder with no data in it. Do not fetch the code
+  between seeds of one session: the loop below changes into the newest folder.
+
+Add two secrets under the key icon in the left bar, each with *Notebook access*
+switched on: `GITHUB_TOKEN` (fine-grained, this repository only, Contents
+read-only, short expiry) and `HF_TOKEN` (read). Never paste either into a cell or
+print it: a cell and its output are saved with the notebook.
+
+**Cell 1: the code, and whatever Drive already holds.**
+
+```python
+import glob, io, os, shutil, tarfile, urllib.request
+from google.colab import userdata, drive
+
+drive.mount("/content/drive")
+token = userdata.get("GITHUB_TOKEN")
+request = urllib.request.Request(
+    "https://api.github.com/repos/zhrzkrneng/ACL-inhuncement/tarball/initial-setup",
+    headers={"Authorization": f"Bearer {token}"},
+)
+archive = tarfile.open(fileobj=io.BytesIO(urllib.request.urlopen(request).read()))
+archive.extractall("/content/code", filter="data")
+os.chdir(sorted(glob.glob("/content/code/zhrzkrneng-ACL-inhuncement-*"), key=os.path.getmtime)[-1])
+print("running from:", os.getcwd())
+
+SAVE = "/content/drive/MyDrive/dora_runs"
+if os.path.isdir(SAVE):
+    shutil.copytree(SAVE, "/content/runs", dirs_exist_ok=True)
+    !find /content/runs -name "seed*.json"
+else:
+    print("nothing saved on Drive yet")
+```
+
+**Cell 2: install, download the corpus, and seed 0 if it is not on Drive.** The
+output must contain `GPU: Tesla T4`.
+
+```python
+os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+os.environ["HF_HUB_DISABLE_PROGRESS_BARS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+!bash scripts/kaggle_dora.sh task2 1 /content/runs --log-every 100
+if os.path.isdir("/content/runs"):
+    shutil.copytree("/content/runs", SAVE, dirs_exist_ok=True)
+```
+
+**Cell 3: the remaining seeds, saved to Drive after each one.** A cell cannot be
+interrupted to save in the middle of a run, so the most a reset can cost is the
+seed in flight.
+
+```python
+for seed in range(1, 5):
+    !python -m scripts.train_dora --task task2 --seed {seed} --output-dir /content/runs --log-every 100
+    shutil.copytree("/content/runs", SAVE, dirs_exist_ok=True)
+```
+
+**After a reset:** run cells 1 and 2 again (cell 2 skips every seed whose result
+file the restore brought back), then cell 3. To resume only the seeds that are
+missing, change the range in cell 3 to start at the first one.
+
+**When it is finished:**
+
+```python
+!python -m scripts.summarise /content/runs/bhm/task2/dora/released
+!python -m scripts.dora_criterion /content/runs/bhm/task2/dora/released
+```
+
+Disconnect the runtime afterwards (*Runtime -> Disconnect and delete runtime*):
+the GPU quota is spent for as long as the GPU is attached, not for as long as a
+cell is running.
+
+`--ckpt-dir` on Drive does not fit: the training state is about 9 GB and the
+preferred-epoch weights about 6.9 GB more, against 15 GB of free Drive.

@@ -54,3 +54,38 @@ def test_a_nine_example_class_is_far_noisier_than_a_large_one():
     preds[flip] = 1 - preds[flip]
     out = bs.bootstrap_macro_f1(labels, preds[None], 2, n_boot=400)
     assert out.std() > 0.02
+
+
+def test_weighted_f1_matches_sklearn():
+    rng = np.random.default_rng(1)
+    for _ in range(20):
+        k = int(rng.integers(2, 6))
+        y = rng.integers(0, k, 120)
+        p = rng.integers(0, k, 120)
+        expected = f1_score(y, p, labels=range(k), average="weighted", zero_division=0)
+        assert bs.weighted_f1(y, p, k) == pytest.approx(expected)
+
+
+def test_weighted_f1_gives_a_class_the_resample_misses_no_weight():
+    y = np.array([0, 0, 0, 1])
+    # Class 2 never occurs and is never predicted: it must not dilute the average.
+    assert bs.weighted_f1(y, y, 3) == pytest.approx(1.0)
+    assert bs.macro_f1(y, y, 3) == pytest.approx(2 / 3)
+
+
+def test_the_two_measures_differ_when_classes_are_unbalanced():
+    y = np.array([0] * 9 + [1])
+    p = np.zeros(10, dtype=int)  # predicts only the majority class
+    assert bs.weighted_f1(y, p, 2) > bs.macro_f1(y, p, 2) + 0.2
+
+
+def test_bootstrap_metric_dispatches_on_the_name_and_keeps_the_old_one():
+    rng = np.random.default_rng(2)
+    y = rng.integers(0, 3, 90)
+    preds = rng.integers(0, 3, (2, 90))
+    macro = bs.bootstrap_metric(y, preds, 3, n_boot=50, metric="macro_f1")
+    weighted = bs.bootstrap_metric(y, preds, 3, n_boot=50, metric="weighted_f1")
+    assert np.array_equal(macro, bs.bootstrap_macro_f1(y, preds, 3, n_boot=50))
+    assert not np.array_equal(macro, weighted)
+    with pytest.raises(KeyError):
+        bs.bootstrap_metric(y, preds, 3, n_boot=5, metric="accuracy")

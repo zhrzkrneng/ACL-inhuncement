@@ -2,7 +2,8 @@
 
     python -m scripts.uncertainty runs/bhm/task2/<encoder>/concat
 
-Two standard deviations of macro F1 are printed side by side:
+Two standard deviations of one F1 measure are printed side by side (macro F1 by
+default, `--metric weighted_f1` for the measure the BHM paper reports):
 
   seed sd       across training seeds, on the fixed test set
   test-set sd   across resamples of the test memes, with the seeds fixed
@@ -27,7 +28,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts._cells import load_cell, load_predictions, values
-from src.utils.bootstrap import bootstrap_macro_f1, percentile_interval
+from src.utils.bootstrap import METRICS, bootstrap_metric, percentile_interval
 
 Z = 1.959964  # 97.5th percentile of the standard normal
 
@@ -56,18 +57,33 @@ def main() -> None:
     parser.add_argument("cell", type=Path)
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--metric", choices=sorted(METRICS), default="macro_f1")
+    parser.add_argument(
+        "--seeds",
+        type=int,
+        nargs="*",
+        help="use only these training seeds (default: every seed in the cell)",
+    )
     args = parser.parse_args()
 
     runs = load_cell(args.cell)
+    if args.seeds:
+        missing = sorted(set(args.seeds) - {r["seed"] for r in runs})
+        if missing:
+            raise SystemExit(f"{args.cell}: no result for seeds {missing}")
+        runs = [r for r in runs if r["seed"] in args.seeds]
     seeds = [r["seed"] for r in runs]
     names = list(runs[0]["test"]["per_class_f1"])
     support = runs[0]["test"]["support"]
     _, labels, predictions, _ = load_predictions(args.cell, seeds)
     k = len(names)
 
-    macro = values(runs, "macro_f1") * 100
+    macro = values(runs, args.metric) * 100
     seed_sd = float(np.std(macro, ddof=1)) if len(macro) > 1 else float("nan")
-    boot = bootstrap_macro_f1(labels, predictions, k, args.n_boot, args.seed) * 100
+    boot = (
+        bootstrap_metric(labels, predictions, k, args.n_boot, args.seed, args.metric)
+        * 100
+    )
     # Per-seed bootstrap sd, averaged: the test-set noise one run would carry.
     test_sd = float(boot.std(axis=0, ddof=1).mean())
     averaged = boot.mean(axis=1)
@@ -77,7 +93,8 @@ def main() -> None:
         f"{args.cell}\n{len(runs)} seeds, {len(labels)} test memes, "
         f"{args.n_boot} resamples\n"
     )
-    print(f"macro F1 over seeds         {macro.mean():6.2f}")
+    label = args.metric.replace("_", " ").replace("f1", "F1")
+    print(f"{label} over seeds".ljust(28) + f"{macro.mean():6.2f}")
     print(f"  seed sd (training noise)  {seed_sd:6.2f}")
     print(f"  test-set sd (resampling)  {test_sd:6.2f}")
     print(f"  95% interval, seed-mean   [{low:.2f}, {high:.2f}]")
