@@ -104,6 +104,49 @@ python -m scripts.uncertainty runs/bhm/task1/dora/released
 and the criterion fixed in `docs/dora-reproduction-plan.md` is applied to what
 comes out. Nothing is judged "reproduced" or "not" before that.
 
+## An unattended run: Save Version
+
+A cell run by hand in the editor stops when the tab is closed or the connection
+drops, which is what made long runs on a free Colab notebook so painful. A
+Kaggle **Save Version -> Save & Run All (Commit)** run happens on Kaggle's own
+servers: the tab can be closed, and what is written under `/kaggle/working` is
+kept as that version's output.
+
+`notebooks/kaggle_unattended.py` is one cell for that. Paste all of it into a
+single code cell of a new notebook and edit the four settings at the top:
+
+| setting | meaning |
+| --- | --- |
+| `TASK` | `"task1"` or `"task2"` |
+| `SEEDS` | how many seeds this version trains |
+| `FIRST_SEED` | the first of them (0, or 3 for a second version of a split task) |
+| `BRANCH` | `initial-setup` until the work is merged, then `main` |
+
+Before saving: turn on a GPU accelerator and **Internet**, and add the secrets
+`GITHUB_TOKEN` and `HF_TOKEN` (see section 2; neither is printed). The cell
+writes the commit it fetched to `/kaggle/working/CODE_VERSION.txt`, so each
+result can be traced to the code that made it.
+
+**What fits in one version.** A session is capped (about twelve hours, from
+memory; read your own account). Measured on a Colab T4, a task-2 seed took 75
+minutes, so five of them are about 6.3 hours. Task 1 has not been timed; at the
+estimate of about 3 hours a seed, three seeds is the most one version should be
+given, and the other two go in a second version with `FIRST_SEED = 3`,
+`SEEDS = 2`. Kaggle's GPU has not been timed at all, so time one short run before
+choosing.
+
+**Putting the versions together.** Each version's output holds only its own
+seeds. Download each, copy the `seed*.json` and `seed*.preds.npz` files into one
+folder, and only then run `scripts.summarise` and `scripts.dora_criterion` on it:
+a mean over the seeds of one version is not the cell's result. Run all five
+seeds of a cell on the same kind of GPU; the numbers of two different cards
+should not be mixed without checking that they agree.
+
+What has **not** been tried: this cell on Kaggle itself. The launcher it drives
+and the seed counting are tested (`tests/test_kaggle_cell.py`); the secrets, the
+archive download and the saved-version behaviour are not, and the first run may
+turn up something that a stub cannot.
+
 ## Running on Google Colab instead
 
 This is the route the task-2 seed 0 run took, on a free **T4** (15.6 GB). One

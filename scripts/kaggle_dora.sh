@@ -9,6 +9,11 @@
 #
 # A seed whose result file already exists is skipped, so after a session ends
 # you run the same line again and it continues with the next seed.
+#
+# FIRST_SEED (default 0) starts the count elsewhere, for a task that does not fit
+# in one session: FIRST_SEED=3 bash scripts/kaggle_dora.sh task1 2 runs trains
+# seeds 3 and 4. Each session then holds only its own seeds; copy the result
+# files into one folder before judging the cell.
 set -euo pipefail
 
 TASK="${1:?usage: kaggle_dora.sh task1|task2 [N_SEEDS] [OUT_DIR] [train_dora args...]}"
@@ -36,7 +41,8 @@ PY
 python -m scripts.download_bhm --root data/bhm
 
 export TOKENIZERS_PARALLELISM=false
-for ((seed = 0; seed < N; seed++)); do
+FIRST="${FIRST_SEED:-0}"
+for ((seed = FIRST; seed < FIRST + N; seed++)); do
   echo "=== ${TASK} DORA seed ${seed} ==="
   python -m scripts.train_dora --task "$TASK" --seed "$seed" --output-dir "$OUT" "$@"
 done
