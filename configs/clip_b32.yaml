@@ -1,0 +1,16 @@
+# CLIP ViT-B/32 for both modalities. Its text tower is English-only, so on
+# Bengali captions this is the baseline whose weakness is the point.
+encoder:
+  name: openai/clip-vit-base-patch32
+  kind: clip
+  batch_size: 32
+
+model:
+  fusion: concat
+
+train:
+  epochs: 20
+  seed: 0
+
+data:
+  task: task1

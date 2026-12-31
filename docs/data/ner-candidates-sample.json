@@ -1,0 +1,1454 @@
+{
+ "split": "valid",
+ "judge": "one reader, not blind, not a native speaker; C real entity of the type, P real entity wrong type or span, X not an entity",
+ "samples": {
+  "C3_screen": [
+   {
+    "meme": 263,
+    "text": "ডাকাতসমুহ",
+    "type": "PER",
+    "score": 0.9291,
+    "caption": "পৃথিবীর ভয়ংকর কিছু ডাকাতসমুহ গ্রামীণফোন",
+    "verdict": "X"
+   },
+   {
+    "meme": 244,
+    "text": "মেয়ে",
+    "type": "PER",
+    "score": 0.5146,
+    "caption": "যখন বিন্দুবাসিনীর কোনো মেয়ে বলে আমার বয়ফ্রেন্ড নাই আমি সবসময় পড়াশোনা নিয়ে ব্যস্ত থাকি Then me:-",
+    "verdict": "X"
+   },
+   {
+    "meme": 110,
+    "text": "খালাতো",
+    "type": "PER",
+    "score": 0.8269,
+    "caption": "পাশের বাসার আন্টি : ভাবী আপনার ছেলেকে আজকে মেয়ের সাথে দেখসি আম্মু : ওইটা ওর খালাতো বোন ছিলো আমি -",
+    "verdict": "X"
+   },
+   {
+    "meme": 32,
+    "text": "আম্মু",
+    "type": "PER",
+    "score": 0.9396,
+    "caption": "বিছানার বালিশে বাসার কেও পা দেওয়ার পর আব্বু - আম্মু",
+    "verdict": "X"
+   },
+   {
+    "meme": 544,
+    "text": "নাম্বার 36-24-38",
+    "type": "PER",
+    "score": 0.8437,
+    "caption": "দিদি নাম্বার 1 দিদি নাম্বার 36-24-38",
+    "verdict": "X"
+   },
+   {
+    "meme": 374,
+    "text": "নতুন",
+    "type": "PER",
+    "score": 0.5732,
+    "caption": "তা দিদি রাজ্যে ডাক্তারদের উপর তো খুব অত্যাচার চলছে ! কিছু ভাবলেন ? হ্যাঁ, ভেবেছি তো ! বলুন দেখি নতুন কী ভাবলেন, শুনি সিভিক পুলিস এর পর সিভিক টিচার আর এখন হবে সিভিক ডাক্তার",
+    "verdict": "X"
+   },
+   {
+    "meme": 267,
+    "text": "চুল",
+    "type": "PER",
+    "score": 0.8591,
+    "caption": "বৌদি যখন বারান্দায় চুল শুকাতে আসে",
+    "verdict": "X"
+   },
+   {
+    "meme": 124,
+    "text": "বিড়াল ভালোবাসিস",
+    "type": "PER",
+    "score": 0.7643,
+    "caption": "মেয়ে : তুই বিড়াল ভালোবাসিস ? ছেলে : হ্যা , কিন্তু যে বিড়াল খাওয়া মারা যায় , সেই বিড়াল ভালোবাসি । ছেলে : মেয়ে :",
+    "verdict": "X"
+   },
+   {
+    "meme": 479,
+    "text": "মধু",
+    "type": "PER",
+    "score": 0.559,
+    "caption": "সাধারণ মানুষের দুঃখ ব্রেকআপ দেবের দুঃখ মধু বাগবাজারে কেন যায় ?",
+    "verdict": "X"
+   },
+   {
+    "meme": 479,
+    "text": "দুঃখ",
+    "type": "PER",
+    "score": 0.7828,
+    "caption": "সাধারণ মানুষের দুঃখ ব্রেকআপ দেবের দুঃখ মধু বাগবাজারে কেন যায় ?",
+    "verdict": "X"
+   },
+   {
+    "meme": 235,
+    "text": "stays",
+    "type": "PER",
+    "score": 0.5834,
+    "caption": "When your noakhailla friend stays after eating : এটি যদি কোন আন্তর্জাতিক সম্প্রদায় জানতে পারে, তাহলে এইটা গিনেস বুক এ রেকর্ড হবে",
+    "verdict": "X"
+   },
+   {
+    "meme": 173,
+    "text": "ইয়াছিন",
+    "type": "PER",
+    "score": 0.6955,
+    "caption": "রাজেন্দ্র কলেজ সারদা সুন্দরী কলেজ ইয়াছিন কলেজ",
+    "verdict": "P"
+   },
+   {
+    "meme": 405,
+    "text": "আতশবাজি",
+    "type": "PER",
+    "score": 0.7539,
+    "caption": "Me - আম্মু কয়টা টাকা দেও চাঁদ রাতে বন্ধুদের সাথে আতশবাজি ফোটাবো Mom - এসব বিলাসিতা , ফূর্তির কোনো দরকার নেই",
+    "verdict": "X"
+   },
+   {
+    "meme": 252,
+    "text": "বসুন্ধরায়",
+    "type": "PER",
+    "score": 0.9856,
+    "caption": "জান চলো না শপিং এ যাই ! আমার সময় নাই ! যতই ঘুড়ি উড়াও রাতে লাটাই তো আমার হাতে ! জান যমুনায় যাবা না বসুন্ধরায় ?",
+    "verdict": "P"
+   },
+   {
+    "meme": 326,
+    "text": "জানুন",
+    "type": "PER",
+    "score": 0.9878,
+    "caption": "পার্থক্য জানুন Selena Chele-na",
+    "verdict": "X"
+   },
+   {
+    "meme": 607,
+    "text": "কিছু",
+    "type": "PER",
+    "score": 0.8654,
+    "caption": "আমাদের প্রত্যেকের জীবনে এমন কিছু কিছু বন্ধু আছে, যারা আমাদের থেকে আমাদের ফেইসবুক পাসওয়ার্ড এর উপর বেশী নজর রাখে",
+    "verdict": "X"
+   },
+   {
+    "meme": 428,
+    "text": "রোদের",
+    "type": "PER",
+    "score": 0.9999,
+    "caption": "গরমে রোদের মধ্য দিয়ে বাড়ি আসার পর মেয়েরা",
+    "verdict": "X"
+   },
+   {
+    "meme": 283,
+    "text": "সৃষ্টিকর্তা",
+    "type": "PER",
+    "score": 0.861,
+    "caption": "সৃষ্টিকর্তা নাকি সব ছেলের জন্য একটি করে মেয়ে বানিয়েছেন কিন্তু শালার আমার টা খুজে পাচ্ছিন মনে হয় বালুর ট্রাকের নিচে চাপা পইরা মইরা গেছে !",
+    "verdict": "X"
+   },
+   {
+    "meme": 32,
+    "text": "আব্বু",
+    "type": "PER",
+    "score": 0.8593,
+    "caption": "বিছানার বালিশে বাসার কেও পা দেওয়ার পর আব্বু - আম্মু",
+    "verdict": "X"
+   },
+   {
+    "meme": 410,
+    "text": "দিয়ে",
+    "type": "PER",
+    "score": 0.633,
+    "caption": "রাতে গরুর গোস্ত দিয়ে ভাত সকালের গরুর গোস্ত দিয়ে নাস্তা আমি* দুপুরের গরুর গোস্ত দিয়ে ভাত",
+    "verdict": "X"
+   },
+   {
+    "meme": 234,
+    "text": "যাওয়া",
+    "type": "PER",
+    "score": 0.6168,
+    "caption": "আমি 'গুম' কে গুম বলি না,হারিয়ে যাওয়া বলি। আমি ফকিরের ছেলে কে ফকিরের ছেলে বলি না,ফইন্নির পুত বলি!",
+    "verdict": "X"
+   },
+   {
+    "meme": 400,
+    "text": "বিন্দুবাসীনির",
+    "type": "PER",
+    "score": 0.9882,
+    "caption": "বিন্দুবাসীনির মেয়েরা নিজেকে যেমন ভাবে আসলে তারা যেমন",
+    "verdict": "P"
+   },
+   {
+    "meme": 425,
+    "text": "কোথাও",
+    "type": "PER",
+    "score": 0.7249,
+    "caption": "প্রস্রাবের বেগ পেয়েছে । কাছে কোথাও টয়লেট নেই ! রাস্তার পাশে দাঁড়িয়ে কাজ সেরে দিছি গল্পটা বন্ধুত্বের এতক্ষণ ঘুমিয়ে ঘুমিয়ে স্বপ্ন দেখতেছিলাম । বিছানা ভিজে গেছে",
+    "verdict": "X"
+   },
+   {
+    "meme": 68,
+    "text": "শাউয়া",
+    "type": "PER",
+    "score": 0.8896,
+    "caption": "ঈদে কি গিফট দিবা তোর শাউয়া",
+    "verdict": "X"
+   },
+   {
+    "meme": 161,
+    "text": "after",
+    "type": "PER",
+    "score": 0.9425,
+    "caption": "8 Y/O me after unlocking nanu's Symphony phone by clicking up right button and then * এই শহরে আমার মতো হ্যাকার আর একটাও নেই ।",
+    "verdict": "X"
+   },
+   {
+    "meme": 410,
+    "text": "গোস্ত",
+    "type": "PER",
+    "score": 0.7318,
+    "caption": "রাতে গরুর গোস্ত দিয়ে ভাত সকালের গরুর গোস্ত দিয়ে নাস্তা আমি* দুপুরের গরুর গোস্ত দিয়ে ভাত",
+    "verdict": "X"
+   },
+   {
+    "meme": 368,
+    "text": "my",
+    "type": "PER",
+    "score": 0.9214,
+    "caption": "How toppers cover their Syllabus How i cover my syllabus",
+    "verdict": "X"
+   },
+   {
+    "meme": 511,
+    "text": "তো",
+    "type": "PER",
+    "score": 0.8406,
+    "caption": "যখন কেও বলে কিরে তুই দেখি থুথু গিলে ফেলছোস তোর তো রোজা ভেঙ্গে গেছে 8 years Old Me -",
+    "verdict": "X"
+   },
+   {
+    "meme": 555,
+    "text": "জন্য",
+    "type": "PER",
+    "score": 0.6622,
+    "caption": "বিয়ের পর পণ এর টাকা না দেওয়ার জন্য কিভাবে বধূ নির্যাতন করছে দেখুন লোকটা ধিক্কার জানাই ছি জনি ছি",
+    "verdict": "X"
+   },
+   {
+    "meme": 24,
+    "text": "... শরীর",
+    "type": "PER",
+    "score": 0.868,
+    "caption": "কাটবে এই দিন আসবে যখন রাত ... শরীর আজ ভালো নেই মেরে নে তুই হাত",
+    "verdict": "X"
+   },
+   {
+    "meme": 414,
+    "text": "সঙীর",
+    "type": "PER",
+    "score": 0.9981,
+    "caption": "খবরঃ ভালুকের যৌবন ফুরিয়ে যাচ্ছে, সঙীর দেখা নেই! ও ওদের যৌবন ফুরানো চোখে লাগে আর আমাদের যৌবন যে ফুরিয়ে যাচ্ছে?",
+    "verdict": "X"
+   },
+   {
+    "meme": 507,
+    "text": "বড়",
+    "type": "PER",
+    "score": 0.9998,
+    "caption": "বাবা : ছেলে বড় হবে , মানুষের মত মানুষ হয়ে দেশের সেবা করবে ! Meanwhile ছেলে :",
+    "verdict": "X"
+   },
+   {
+    "meme": 49,
+    "text": "খোকা 420",
+    "type": "PER",
+    "score": 0.9704,
+    "caption": "খোকা 420",
+    "verdict": "P"
+   },
+   {
+    "meme": 598,
+    "text": "recieve",
+    "type": "PER",
+    "score": 0.5818,
+    "caption": "আমি - ভাই তোরা একটু আস্তে কথা বল আব্বু ফোন দিছে Me recieve the phone * বন্ধুরা -",
+    "verdict": "X"
+   },
+   {
+    "meme": 607,
+    "text": "পাসওয়ার্ড",
+    "type": "PER",
+    "score": 0.5163,
+    "caption": "আমাদের প্রত্যেকের জীবনে এমন কিছু কিছু বন্ধু আছে, যারা আমাদের থেকে আমাদের ফেইসবুক পাসওয়ার্ড এর উপর বেশী নজর রাখে",
+    "verdict": "X"
+   },
+   {
+    "meme": 355,
+    "text": "আর",
+    "type": "PER",
+    "score": 0.675,
+    "caption": "সারা বিশ্বের পাবলিক লা লিগা বলতে যেটা বোঝে আর ফরিদপুইর‍্যা পাবলিক লা-লিগা বলতে যেটা বোঝে **",
+    "verdict": "X"
+   },
+   {
+    "meme": 251,
+    "text": "তোর",
+    "type": "PER",
+    "score": 0.5336,
+    "caption": "শুভেন্দু তোর পায়ে হাত দিয়ে প্রনাম করলো ! প্রণাম নয় , সারদা- নারদা থেকে বাঁচতে পায়ে ধরলো ।",
+    "verdict": "X"
+   },
+   {
+    "meme": 153,
+    "text": "রে",
+    "type": "PER",
+    "score": 0.6593,
+    "caption": "যখন আমি সাহস করে ক্রাশ কে নক দিয়ে আই লাভ ইউ বলেই দেই লে ক্রাশঃ আরে ভাই রে ভাই ? কে তুমি ?",
+    "verdict": "X"
+   },
+   {
+    "meme": 447,
+    "text": "শব্দ",
+    "type": "PER",
+    "score": 0.5871,
+    "caption": "খাটি ফরিদপুইর‍্যা শব্দ বোমা স্যাটা পাইছা দিবো* খা**কির ছাওয়াল নটির ছাওয়াল চুদির ভাইর ছাওয়াল",
+    "verdict": "X"
+   },
+   {
+    "meme": 261,
+    "text": "দেওয়ার পরেও",
+    "type": "PER",
+    "score": 0.7234,
+    "caption": "বারবার Delete Invitation দেওয়ার পরেও যখন কেউ অনবরত গ্রুপে Invite দিতেই থাকে আমিঃ আপনাকে কিসের বারি মারলে আপনি শান্ত হবেন বলুন তো",
+    "verdict": "X"
+   }
+  ],
+  "C2_screen": [
+   {
+    "meme": 244,
+    "text": "me",
+    "type": "PER",
+    "score": 0.5331,
+    "caption": "যখন বিন্দুবাসিনীর কোনো মেয়ে বলে আমার বয়ফ্রেন্ড নাই আমি সবসময় পড়াশোনা নিয়ে ব্যস্ত থাকি Then me:-",
+    "verdict": "X"
+   },
+   {
+    "meme": 125,
+    "text": "দল",
+    "type": "ORG",
+    "score": 0.554,
+    "caption": "এনামুল হক আহত হওয়ার পর দলে ঢুকসে... আরেকটা তামিম ইকবাল!",
+    "verdict": "X"
+   },
+   {
+    "meme": 204,
+    "text": "science",
+    "type": "ORG",
+    "score": 0.6272,
+    "caption": "When you thought you were good at science but now you are just a guy who repair Mobile phone in a কোনার দোকান ! Science নেয়ার আগে নিজেকে নিও বাজিয়ে",
+    "verdict": "X"
+   },
+   {
+    "meme": 561,
+    "text": "ICON OF BANGLADESH CRICKET",
+    "type": "PER",
+    "score": 0.509,
+    "caption": "সাকিব, তামিম, মুশফিক দের যিনি খেলার অনুপ্রেরণা দিয়েছেন যিনি প্রথম ক্রিকেট বিশ্বে বাংলাদেশ ক্রিকেটকে অন্য পর্যায় নিয়ে গিয়েছেন তিনি মোহাম্মাদ আশরাফুল ICON OF BANGLADESH CRICKET",
+    "verdict": "X"
+   },
+   {
+    "meme": 537,
+    "text": "BRAZZERS",
+    "type": "ORG",
+    "score": 0.9873,
+    "caption": "Show me the real Guy from Brazzers I mean আসল পুরুষ BRAZZERS আসল পুরুষ BRAZZERS",
+    "verdict": "C"
+   },
+   {
+    "meme": 393,
+    "text": "she",
+    "type": "PER",
+    "score": 0.9395,
+    "caption": "I may not show it ... But literally I keep waiting for her one reply to be happy again... even she isn't active there",
+    "verdict": "X"
+   },
+   {
+    "meme": 214,
+    "text": "I",
+    "type": "PER",
+    "score": 0.9792,
+    "caption": "কিরে দুইদিন আগেই না শুক্রবার গেলো* Meanwhile শুক্রবারঃ I'm fast. I'm very fast.",
+    "verdict": "X"
+   },
+   {
+    "meme": 449,
+    "text": "He",
+    "type": "PER",
+    "score": 0.6011,
+    "caption": "Gonna tell my kids that He is a Facebook Celebrity",
+    "verdict": "X"
+   },
+   {
+    "meme": 472,
+    "text": "Iran",
+    "type": "LOC",
+    "score": 0.9302,
+    "caption": "USA: drone strikes Iran and kills military officer IRAN : announces revenge on USA Pakistan : *surrenders* Pakistan : Sorry. Force of habit",
+    "verdict": "C"
+   },
+   {
+    "meme": 557,
+    "text": "আম",
+    "type": "PER",
+    "score": 0.6348,
+    "caption": "6 y/O me : আম্মু আর খাবো না। Ammu: তুই খাবি না তর বাপে খাবে ! abbu:",
+    "verdict": "X"
+   },
+   {
+    "meme": 27,
+    "text": "আমি ভারতের",
+    "type": "ORG",
+    "score": 0.9027,
+    "caption": "আমি ভারতের বাইরে শুটিং করিয়েও সিনেমায় প্রশংসা পাই না আমি ভারতের মধ্যে থেকে সিনেমা বানিয়ে সারা বিশ্বের মানুষের প্রশংসা পেতাম",
+    "verdict": "P"
+   },
+   {
+    "meme": 530,
+    "text": "আম",
+    "type": "PER",
+    "score": 0.8034,
+    "caption": "30 years old me: আম্মু আমি এখন বিয়ে করব না আমার পার্সোনাল স্পেস লাগবে আপাতত biye koranor jonno desperate ammu: বিয়া তুই করবি তোর বাপেও করব *আমি *আব্বু",
+    "verdict": "X"
+   },
+   {
+    "meme": 445,
+    "text": "Your saviour",
+    "type": "PER",
+    "score": 0.7259,
+    "caption": "ফুটবল খেলার সময় যখন গোলকিপারের দরকার হয়* সবথেকে মোটা ছেলেঃ Your saviour is here",
+    "verdict": "X"
+   },
+   {
+    "meme": 182,
+    "text": "you",
+    "type": "PER",
+    "score": 0.5379,
+    "caption": "When you are a human being But memers made you a *ফেরেশতা*",
+    "verdict": "X"
+   },
+   {
+    "meme": 170,
+    "text": "sir",
+    "type": "PER",
+    "score": 0.7483,
+    "caption": "*Ammu with sir* Ammu: sir, চামড়া আপনার হাড্ডি আমার *That moment* Me Ammu Sir",
+    "verdict": "X"
+   },
+   {
+    "meme": 588,
+    "text": "আম",
+    "type": "PER",
+    "score": 0.6743,
+    "caption": "ঈদের চাদরাত বিদ্যমান* আমার হাথে মেহেদি দেওয়ার জন্য বড় আপু* আমি*",
+    "verdict": "X"
+   },
+   {
+    "meme": 347,
+    "text": "উড",
+    "type": "LOC",
+    "score": 0.5371,
+    "caption": "When you visit a porn website and see the category Bangladeshi: উই আর প্রাউড, ভেরি ভেরি প্রাউড",
+    "verdict": "X"
+   },
+   {
+    "meme": 100,
+    "text": "I",
+    "type": "PER",
+    "score": 0.7913,
+    "caption": "-starting of any স্কুলের দরখাস্ত শিক্ষার্থী - I can be the অনুগত্য guy",
+    "verdict": "X"
+   },
+   {
+    "meme": 555,
+    "text": "জন",
+    "type": "PER",
+    "score": 0.7962,
+    "caption": "বিয়ের পর পণ এর টাকা না দেওয়ার জন্য কিভাবে বধূ নির্যাতন করছে দেখুন লোকটা ধিক্কার জানাই ছি জনি ছি",
+    "verdict": "X"
+   },
+   {
+    "meme": 204,
+    "text": "you",
+    "type": "PER",
+    "score": 0.6092,
+    "caption": "When you thought you were good at science but now you are just a guy who repair Mobile phone in a কোনার দোকান ! Science নেয়ার আগে নিজেকে নিও বাজিয়ে",
+    "verdict": "X"
+   },
+   {
+    "meme": 369,
+    "text": "জন",
+    "type": "PER",
+    "score": 0.8513,
+    "caption": "শুধু খেলার জন্য নয় চাপাবাজীর জন্য হলেও ডাক দিয়েন",
+    "verdict": "X"
+   },
+   {
+    "meme": 607,
+    "text": "আমাদের",
+    "type": "ORG",
+    "score": 0.5693,
+    "caption": "আমাদের প্রত্যেকের জীবনে এমন কিছু কিছু বন্ধু আছে, যারা আমাদের থেকে আমাদের ফেইসবুক পাসওয়ার্ড এর উপর বেশী নজর রাখে",
+    "verdict": "X"
+   },
+   {
+    "meme": 239,
+    "text": "you",
+    "type": "PER",
+    "score": 0.5127,
+    "caption": "When you can't have breakfast during Ramadan but then you realize Ifataar's english is Breakfast",
+    "verdict": "X"
+   },
+   {
+    "meme": 391,
+    "text": "Bangabandhu",
+    "type": "PER",
+    "score": 0.9589,
+    "caption": "Quarantine Day 16: Bangabandhu : *returns*",
+    "verdict": "C"
+   },
+   {
+    "meme": 266,
+    "text": "Atal Bihari Vajpayee",
+    "type": "PER",
+    "score": 0.9777,
+    "caption": "BJP থেকে প্রধানমন্ত্রী : Atal Bihari Vajpayee Narendra Modi",
+    "verdict": "C"
+   },
+   {
+    "meme": 631,
+    "text": "আমি",
+    "type": "PER",
+    "score": 0.9366,
+    "caption": "*আম্মুর সাথে বাইরে যাওয়া বিদ্যমান ; আম্মুঃ \" ৫ মিনিট দাঁড়া । আমি এখনই রেডি হয়ে আসতেসি \" ৩০ মি পর আমিঃ",
+    "verdict": "X"
+   },
+   {
+    "meme": 277,
+    "text": "faridpur",
+    "type": "LOC",
+    "score": 0.7939,
+    "caption": "tiktok faridpur গ্রুপের টিকটকাররা টিকটক ভিডিও করার পর নিজেদের যেমনটা ভাবে আর সচেতন পাবলিক তাদের যেমনটা ভাবে",
+    "verdict": "C"
+   },
+   {
+    "meme": 292,
+    "text": "Barca",
+    "type": "ORG",
+    "score": 0.8797,
+    "caption": "ফিফার নিয়ম অনুসারে নিউওয়েলস ওল্ড বয়েজের জার্সিতে ম্যারাডোনাকে গোল উতসর্গ করার কারণে মেসিকে ৩০০০ ইউরো জরিমানা করা হতে পারে Messi & rest of the Barca fans : তাতে আমার বা* ছেড়া গেল",
+    "verdict": "C"
+   },
+   {
+    "meme": 227,
+    "text": "Great Britain",
+    "type": "LOC",
+    "score": 0.876,
+    "caption": "Spain, Portugal, France discovers a new land *Great Britain আমি চলে এসেছি",
+    "verdict": "C"
+   },
+   {
+    "meme": 563,
+    "text": "আম",
+    "type": "PER",
+    "score": 0.6926,
+    "caption": "ক্রাশের দেওয়া পানি পান করার পর আমিঃ আমি আপনাদের দেখাবো কিভাবে না মুতে জীবনে টিকে থাকা যায়",
+    "verdict": "X"
+   },
+   {
+    "meme": 541,
+    "text": "BD women team",
+    "type": "ORG",
+    "score": 0.9738,
+    "caption": "BD women team after wining by 200 runs against Maldives in t20 I didn't enough BD men team after getting knocked from world cup",
+    "verdict": "C"
+   },
+   {
+    "meme": 174,
+    "text": "আমি",
+    "type": "PER",
+    "score": 0.9457,
+    "caption": "এবার একটু একটু তুই আমার টার দিকে মুখ নে আর আমি তোর টার দিকে মুখ নেব মানে , কী বলতে চাইছিস ? তুই ৬ এর মতো আর আমি ৯ এর মতো",
+    "verdict": "X"
+   },
+   {
+    "meme": 225,
+    "text": "she",
+    "type": "PER",
+    "score": 0.544,
+    "caption": "You vs. The guy she tells you not to worry about",
+    "verdict": "X"
+   },
+   {
+    "meme": 56,
+    "text": "you",
+    "type": "PER",
+    "score": 0.9559,
+    "caption": "When you're looking for an adult to handle the situation and you realized that you're the adult :",
+    "verdict": "X"
+   },
+   {
+    "meme": 6,
+    "text": "Bangladesh Bank",
+    "type": "ORG",
+    "score": 0.9781,
+    "caption": "Bangladesh Bank orders Bkash and Nagad to stop spreading propaganda about each other নগদ bKash No fighting রকেট",
+    "verdict": "C"
+   },
+   {
+    "meme": 472,
+    "text": "military officer",
+    "type": "PER",
+    "score": 0.7615,
+    "caption": "USA: drone strikes Iran and kills military officer IRAN : announces revenge on USA Pakistan : *surrenders* Pakistan : Sorry. Force of habit",
+    "verdict": "X"
+   },
+   {
+    "meme": 39,
+    "text": "আমা",
+    "type": "PER",
+    "score": 0.956,
+    "caption": "আমার বয়স আরো বেশি হলেও কী আমাকে বিয়ে করতি ? হ্যাঁ, কিন্তু বিয়ের পর কোনরকম দ্বিধাবোধ না করে মা বলে ডাকতাম ।",
+    "verdict": "X"
+   },
+   {
+    "meme": 416,
+    "text": "মার",
+    "type": "PER",
+    "score": 0.6446,
+    "caption": "চলো না করি ! হ্যাঁ চলো করি ... আমি বর তুই বউ ... আমার মারার কথা ছিল হারামজাদা তুইও মারবি আমার ... আমি মারার পর ...",
+    "verdict": "X"
+   },
+   {
+    "meme": 217,
+    "text": "Dettol",
+    "type": "ORG",
+    "score": 0.7473,
+    "caption": "Dettol 99.9% bacteria Dettol",
+    "verdict": "C"
+   },
+   {
+    "meme": 468,
+    "text": "Comilla",
+    "type": "LOC",
+    "score": 0.6054,
+    "caption": "*Dhaka Comilla* Chittagong*",
+    "verdict": "C"
+   }
+  ],
+  "C2b_screen": [
+   {
+    "meme": 397,
+    "text": "RCB",
+    "type": "ORG",
+    "score": 0.9775,
+    "caption": "CSK না KKR চ্যাম্পিয়ন হবে 2019 IPL এ ? RCB চ্যাম্পিয়ন হবে লাডকি মে দম হ্যায় ! lol",
+    "verdict": "C"
+   },
+   {
+    "meme": 417,
+    "text": "ZEBRA CROSSING",
+    "type": "LOC",
+    "score": 0.7919,
+    "caption": "রাস্তার ZEBRA CROSSING যেমন দেখতে লাগে ...",
+    "verdict": "X"
+   },
+   {
+    "meme": 191,
+    "text": "Uttara kids",
+    "type": "PER",
+    "score": 0.5919,
+    "caption": "Uttara kids , whenever they see something red You remind me of my Father !",
+    "verdict": "P"
+   },
+   {
+    "meme": 468,
+    "text": "Dhaka",
+    "type": "LOC",
+    "score": 0.8659,
+    "caption": "*Dhaka Comilla* Chittagong*",
+    "verdict": "C"
+   },
+   {
+    "meme": 411,
+    "text": "girls",
+    "type": "PER",
+    "score": 0.7728,
+    "caption": "Benglali girls boobs with push-up bra: Benglali girls boobs without push-up bra:",
+    "verdict": "X"
+   },
+   {
+    "meme": 318,
+    "text": "Your Father",
+    "type": "PER",
+    "score": 0.8921,
+    "caption": "Your Father Checking Your Browser History: Your Reaction Be Like: লাহাওলা ওয়ালা কুয়াতা",
+    "verdict": "X"
+   },
+   {
+    "meme": 93,
+    "text": "Motivational speaker",
+    "type": "PER",
+    "score": 0.7032,
+    "caption": "Motivational speaker saying - \"You got this, hang in there\" ১৯৭১ সালে পাকিস্তান সাপোর্ট করা গ্রামের রাজাকার চাচা",
+    "verdict": "X"
+   },
+   {
+    "meme": 223,
+    "text": "Mia khalifa",
+    "type": "PER",
+    "score": 0.9782,
+    "caption": "Mia khalifa এর ছোট বেলার ছবি",
+    "verdict": "C"
+   },
+   {
+    "meme": 338,
+    "text": "A Barishailla",
+    "type": "PER",
+    "score": 0.7611,
+    "caption": "Loudest Things on Earth A Barishailla Talking on his phone",
+    "verdict": "X"
+   },
+   {
+    "meme": 343,
+    "text": "BARIDHARA BARI",
+    "type": "LOC",
+    "score": 0.7181,
+    "caption": "HOW TO BE A SUJOGGO PATRO IN BANGLADESH DOESNT NECESSARY TO BE HANDSOME 6 DIGIT SALARY ATLEAST YOU MUST HAVE A COROLLA GULSHAN/BARIDHARA BARI MUST",
+    "verdict": "P"
+   },
+   {
+    "meme": 526,
+    "text": "USA",
+    "type": "LOC",
+    "score": 0.9084,
+    "caption": "USA female journalists back then - Journalists after Taliban took over -",
+    "verdict": "C"
+   },
+   {
+    "meme": 526,
+    "text": "Taliban",
+    "type": "ORG",
+    "score": 0.817,
+    "caption": "USA female journalists back then - Journalists after Taliban took over -",
+    "verdict": "C"
+   },
+   {
+    "meme": 604,
+    "text": "Faridpur",
+    "type": "LOC",
+    "score": 0.9574,
+    "caption": "Food Bank - Faridpur এ কাচ্চি বিরিয়ানির পজেটিভ রিভিউ দেখার পর **** Me :- \" মনডা শুধু কাচ্চি কাচ্চি করে \"",
+    "verdict": "C"
+   },
+   {
+    "meme": 455,
+    "text": "India",
+    "type": "LOC",
+    "score": 0.8257,
+    "caption": "People dying everywhere in India Big companies and franchise Running the IPL",
+    "verdict": "C"
+   },
+   {
+    "meme": 304,
+    "text": "Poornima",
+    "type": "PER",
+    "score": 0.8577,
+    "caption": "Poornima* : Richnima*:",
+    "verdict": "C"
+   },
+   {
+    "meme": 300,
+    "text": "JOHN CENA",
+    "type": "PER",
+    "score": 0.9705,
+    "caption": "আমি JOHN CENA আমার জুতায় আছে ফিতা SO WHAT, আমি শেখ হাCENA আমার বাপ জাতির পিতা",
+    "verdict": "C"
+   },
+   {
+    "meme": 472,
+    "text": "Pakistan",
+    "type": "LOC",
+    "score": 0.928,
+    "caption": "USA: drone strikes Iran and kills military officer IRAN : announces revenge on USA Pakistan : *surrenders* Pakistan : Sorry. Force of habit",
+    "verdict": "C"
+   },
+   {
+    "meme": 311,
+    "text": "NSU",
+    "type": "ORG",
+    "score": 0.8999,
+    "caption": "When you see your friend from NSU who went missing last year beside you in the mosque",
+    "verdict": "C"
+   },
+   {
+    "meme": 56,
+    "text": "adult",
+    "type": "PER",
+    "score": 0.8432,
+    "caption": "When you're looking for an adult to handle the situation and you realized that you're the adult :",
+    "verdict": "X"
+   },
+   {
+    "meme": 343,
+    "text": "SUJOGGO PATRO",
+    "type": "PER",
+    "score": 0.7847,
+    "caption": "HOW TO BE A SUJOGGO PATRO IN BANGLADESH DOESNT NECESSARY TO BE HANDSOME 6 DIGIT SALARY ATLEAST YOU MUST HAVE A COROLLA GULSHAN/BARIDHARA BARI MUST",
+    "verdict": "X"
+   },
+   {
+    "meme": 109,
+    "text": "Ladies and gentlemen",
+    "type": "PER",
+    "score": 0.8037,
+    "caption": "সাইকেল চালাতে চালাতে রাস্তার কোনো ঢাল বেয়ে নামার সময়েঃ Ladies and gentlemen , fasten your seatbelts.",
+    "verdict": "X"
+   },
+   {
+    "meme": 292,
+    "text": "Messi",
+    "type": "PER",
+    "score": 0.9769,
+    "caption": "ফিফার নিয়ম অনুসারে নিউওয়েলস ওল্ড বয়েজের জার্সিতে ম্যারাডোনাকে গোল উতসর্গ করার কারণে মেসিকে ৩০০০ ইউরো জরিমানা করা হতে পারে Messi & rest of the Barca fans : তাতে আমার বা* ছেড়া গেল",
+    "verdict": "C"
+   },
+   {
+    "meme": 600,
+    "text": "apple",
+    "type": "ORG",
+    "score": 0.9534,
+    "caption": "*iPhone user takes a mirror selfie* *the apple logo isn't visible* iPhone user to the selfie: তাইলে তোমারে দিয়া আমার কি বালের কাম",
+    "verdict": "C"
+   },
+   {
+    "meme": 56,
+    "text": "adult",
+    "type": "PER",
+    "score": 0.8925,
+    "caption": "When you're looking for an adult to handle the situation and you realized that you're the adult :",
+    "verdict": "X"
+   },
+   {
+    "meme": 568,
+    "text": "Emotion",
+    "type": "PER",
+    "score": 0.5277,
+    "caption": "ভাই বার্থডেতে কোনো গিফট দিবি না ? ওকে KFC-তে পার্টি দেবো... চলো, Emotion নিয়ে খেলিস বা**",
+    "verdict": "X"
+   },
+   {
+    "meme": 346,
+    "text": "Instagram",
+    "type": "ORG",
+    "score": 0.6274,
+    "caption": "David miller কে তো Instagram এ follow দিলাম এখন মনে হয় আমাকে Rajapakse কেও দিতে হবে",
+    "verdict": "C"
+   },
+   {
+    "meme": 276,
+    "text": "Marlboro",
+    "type": "LOC",
+    "score": 0.7464,
+    "caption": "THINGS YOU WILL NEVER SEE IN YOUR LIFE বিশ্বকাপ জেতা ক্ষমতা Marlboro বুড়ি হওয়া",
+    "verdict": "P"
+   },
+   {
+    "meme": 589,
+    "text": "Sir",
+    "type": "PER",
+    "score": 0.7773,
+    "caption": "Sir, এখানে smooking করা নিষেধ কিন্তু, আমি তো Cigarette-টা আপনার দোকান থেকেই কিনেছি আমার দোকানে আমি condom-ও বেচি, তারমানে এইটা না যে আপনি আমায় চোদা শুরু করবেন",
+    "verdict": "X"
+   },
+   {
+    "meme": 455,
+    "text": "Big companies and franchise",
+    "type": "ORG",
+    "score": 0.609,
+    "caption": "People dying everywhere in India Big companies and franchise Running the IPL",
+    "verdict": "X"
+   },
+   {
+    "meme": 482,
+    "text": "CPIM",
+    "type": "ORG",
+    "score": 0.956,
+    "caption": "CPIM এর বন্ধ ডাকা বিদ্যমান ৭% লোক বাকী ৯৩% লোক Risk Hai...",
+    "verdict": "C"
+   },
+   {
+    "meme": 594,
+    "text": "good man",
+    "type": "PER",
+    "score": 0.5159,
+    "caption": "ব্যাডমিন্টন খেলার সময় যখন কেও নতুন ফেদার নিয়ে আসে You are a good man. Thank you",
+    "verdict": "X"
+   },
+   {
+    "meme": 224,
+    "text": "west Indies",
+    "type": "LOC",
+    "score": 0.7719,
+    "caption": "west Indies pakistan",
+    "verdict": "C"
+   },
+   {
+    "meme": 452,
+    "text": "litoner flat",
+    "type": "LOC",
+    "score": 0.8924,
+    "caption": "when you and your gf are in litoner flat for the first time and you say \"আমার বারা ৮ inches\" and she replies \" আমার টাও\"",
+    "verdict": "X"
+   },
+   {
+    "meme": 564,
+    "text": "MESSI",
+    "type": "PER",
+    "score": 0.8715,
+    "caption": "MESSI IN CLUB FOOTBALL MESSI IN INTERNATIONAL FOOTBALL",
+    "verdict": "C"
+   },
+   {
+    "meme": 317,
+    "text": "NASA",
+    "type": "ORG",
+    "score": 0.9906,
+    "caption": "Tiktok এর বিকল্প App , NASA থেকে বানানো হবে NASA এর scientist : Meri taraf mat dekhiye , main aapki koi sahayata nahi kar paunga",
+    "verdict": "C"
+   },
+   {
+    "meme": 556,
+    "text": "Red bull",
+    "type": "ORG",
+    "score": 0.7551,
+    "caption": "একটু পথ হেঁটেই কষ্ট হয়ে গেল ভয় নেই কারন সঙ্গে আছে Red bull হাজার বছর ধরে হাঁটিতেছি আমি পৃথিবীর বুকে",
+    "verdict": "C"
+   },
+   {
+    "meme": 497,
+    "text": "Modi",
+    "type": "PER",
+    "score": 0.9041,
+    "caption": "What girls think guys want to slap: What guys actually want to slap: ZEE 24 GHANTA বাংলাদেশের মুক্তিযুদ্ধে সামিল হয়েছিলাম , জেলেও পোরা হয়েছিল: Modi",
+    "verdict": "C"
+   },
+   {
+    "meme": 170,
+    "text": "Ammu",
+    "type": "PER",
+    "score": 0.9631,
+    "caption": "*Ammu with sir* Ammu: sir, চামড়া আপনার হাড্ডি আমার *That moment* Me Ammu Sir",
+    "verdict": "X"
+   },
+   {
+    "meme": 170,
+    "text": "Ammu",
+    "type": "PER",
+    "score": 0.9555,
+    "caption": "*Ammu with sir* Ammu: sir, চামড়া আপনার হাড্ডি আমার *That moment* Me Ammu Sir",
+    "verdict": "X"
+   },
+   {
+    "meme": 385,
+    "text": "Teacher",
+    "type": "PER",
+    "score": 0.9648,
+    "caption": "Teacher: Why are you using phone in class ? What you watching ? Student : I was watching porn sir ! Teacher : Tell me the truth ! Student : I was watching ক্লোজআপ কাছে আসার গল্প Teacher: Okay, I am breaking it .",
+    "verdict": "X"
+   }
+  ],
+  "C2b_confirm": [
+   {
+    "meme": 137,
+    "text": "Society",
+    "type": "ORG",
+    "score": 0.5455,
+    "caption": "Society : ধর্ম যার যার উৎসব সবার Guy named উৎসবঃ",
+    "verdict": "X"
+   },
+   {
+    "meme": 455,
+    "text": "People",
+    "type": "PER",
+    "score": 0.5828,
+    "caption": "People dying everywhere in India Big companies and franchise Running the IPL",
+    "verdict": "X"
+   },
+   {
+    "meme": 569,
+    "text": "Girl",
+    "type": "PER",
+    "score": 0.8972,
+    "caption": "মোটা জিলাপি which gets body shamed by everyone Girl speaking out against Body shaming",
+    "verdict": "X"
+   },
+   {
+    "meme": 451,
+    "text": "Angelina Jolie",
+    "type": "PER",
+    "score": 0.9844,
+    "caption": "Angelina Jolie and Brad pit was such a cute couple !",
+    "verdict": "C"
+   },
+   {
+    "meme": 266,
+    "text": "BJP",
+    "type": "ORG",
+    "score": 0.9315,
+    "caption": "BJP থেকে প্রধানমন্ত্রী : Atal Bihari Vajpayee Narendra Modi",
+    "verdict": "C"
+   },
+   {
+    "meme": 405,
+    "text": "Mom",
+    "type": "PER",
+    "score": 0.9038,
+    "caption": "Me - আম্মু কয়টা টাকা দেও চাঁদ রাতে বন্ধুদের সাথে আতশবাজি ফোটাবো Mom - এসব বিলাসিতা , ফূর্তির কোনো দরকার নেই",
+    "verdict": "X"
+   },
+   {
+    "meme": 184,
+    "text": "babe",
+    "type": "PER",
+    "score": 0.703,
+    "caption": "First night after marriage * \"babe i am cumming\" \"Dont stop\" \"keep going\" \"আল্লাহ রে\" \"মরে গেলাম\" \"আস্তে দে\"",
+    "verdict": "X"
+   },
+   {
+    "meme": 67,
+    "text": "Girls",
+    "type": "PER",
+    "score": 0.5099,
+    "caption": "Girls: Hi Meem Hlw Sadia Boys: ওই মাদারচোদ",
+    "verdict": "X"
+   },
+   {
+    "meme": 115,
+    "text": "Facebook",
+    "type": "ORG",
+    "score": 0.823,
+    "caption": "Why I don't Knock my crush on Facebook ! আব্বাজান আমি Knock করবনা আমার লজ্জা লাগে",
+    "verdict": "C"
+   },
+   {
+    "meme": 235,
+    "text": "noakhailla friend",
+    "type": "PER",
+    "score": 0.5117,
+    "caption": "When your noakhailla friend stays after eating : এটি যদি কোন আন্তর্জাতিক সম্প্রদায় জানতে পারে, তাহলে এইটা গিনেস বুক এ রেকর্ড হবে",
+    "verdict": "X"
+   },
+   {
+    "meme": 449,
+    "text": "Facebook",
+    "type": "ORG",
+    "score": 0.7666,
+    "caption": "Gonna tell my kids that He is a Facebook Celebrity",
+    "verdict": "C"
+   },
+   {
+    "meme": 137,
+    "text": "Guy",
+    "type": "PER",
+    "score": 0.5635,
+    "caption": "Society : ধর্ম যার যার উৎসব সবার Guy named উৎসবঃ",
+    "verdict": "X"
+   },
+   {
+    "meme": 399,
+    "text": "jumma",
+    "type": "LOC",
+    "score": 0.5171,
+    "caption": "When you are at jumma and the person next to you says, \" নতুন জুতা কিনা লাগবে তাই অনেকদিন পর জুম্মা পড়তে আসলাম \"",
+    "verdict": "X"
+   },
+   {
+    "meme": 88,
+    "text": "Chittagong",
+    "type": "LOC",
+    "score": 0.9281,
+    "caption": "Your Chatgaiya friend - In Dhaka When she visits Chittagong during the holidays",
+    "verdict": "C"
+   },
+   {
+    "meme": 367,
+    "text": "NEW DADDY",
+    "type": "PER",
+    "score": 0.617,
+    "caption": "HAPPY FATHER'S DAY TO THE NEW DADDY OF INDIAN CRICKET TEAM",
+    "verdict": "X"
+   },
+   {
+    "meme": 382,
+    "text": "Easy Normal Hard Restaurant",
+    "type": "ORG",
+    "score": 0.9815,
+    "caption": "Easy Normal Hard Restaurant এ খেতে যাওয়া Easy Normal Hard Restaurant এ খেতে যেয়ে pic আপ না দেয়া",
+    "verdict": "X"
+   },
+   {
+    "meme": 537,
+    "text": "Guy",
+    "type": "PER",
+    "score": 0.5553,
+    "caption": "Show me the real Guy from Brazzers I mean আসল পুরুষ BRAZZERS আসল পুরুষ BRAZZERS",
+    "verdict": "X"
+   },
+   {
+    "meme": 577,
+    "text": "Baby",
+    "type": "PER",
+    "score": 0.5627,
+    "caption": "নতুন রিলেশন হবার এক মিনিট পর Bengali nibba-nibbi be like : Baby Baby Baby",
+    "verdict": "X"
+   },
+   {
+    "meme": 320,
+    "text": "priyanka chopra",
+    "type": "PER",
+    "score": 0.965,
+    "caption": "some cute picture of priyanka chopra",
+    "verdict": "C"
+   },
+   {
+    "meme": 456,
+    "text": "GAYLE",
+    "type": "PER",
+    "score": 0.9354,
+    "caption": "এক যে ছিল GAYLE বাংলাদেশে এসে তার থকল না কোনো BELL",
+    "verdict": "C"
+   },
+   {
+    "meme": 546,
+    "text": "Leguna Driver",
+    "type": "PER",
+    "score": 0.9884,
+    "caption": "Leguna Driver : *Shifts Gear* সামনের সিটের যাত্রীঃ O Yeah, Harder daddy ! Leguna Driver : *Hits Brake*",
+    "verdict": "X"
+   },
+   {
+    "meme": 513,
+    "text": "gay",
+    "type": "PER",
+    "score": 0.5101,
+    "caption": "First person of your taglist is gay !!",
+    "verdict": "X"
+   },
+   {
+    "meme": 476,
+    "text": "SuparCar",
+    "type": "ORG",
+    "score": 0.5081,
+    "caption": "পৃথিবীর সেরা কিছু SuparCar Ferrari McLaren Lamborghini Faridpurghini",
+    "verdict": "X"
+   },
+   {
+    "meme": 600,
+    "text": "iPhone user",
+    "type": "PER",
+    "score": 0.9875,
+    "caption": "*iPhone user takes a mirror selfie* *the apple logo isn't visible* iPhone user to the selfie: তাইলে তোমারে দিয়া আমার কি বালের কাম",
+    "verdict": "P"
+   },
+   {
+    "meme": 41,
+    "text": "Son",
+    "type": "PER",
+    "score": 0.9215,
+    "caption": "Parents: তো আজকে তোদেরকে ওইখানে কি কি শিখালো ? Son :",
+    "verdict": "X"
+   },
+   {
+    "meme": 182,
+    "text": "memers",
+    "type": "ORG",
+    "score": 0.6291,
+    "caption": "When you are a human being But memers made you a *ফেরেশতা*",
+    "verdict": "X"
+   },
+   {
+    "meme": 296,
+    "text": "BJP",
+    "type": "ORG",
+    "score": 0.8937,
+    "caption": "দুর্গাপুর , বাঁকুড়া , বীরভুম, পুরুলিয়ায় কম্পন অনুভুত হয় বিষ্ণু মাতা আমার সঙ্গে আছে যেখানে যেখানে BJP জিতেছে সেখানেই ভুমিকম্প হয়েছে !",
+    "verdict": "C"
+   },
+   {
+    "meme": 132,
+    "text": "Short girls",
+    "type": "PER",
+    "score": 0.6242,
+    "caption": "Short girls love tall boys Tall girls love tall boys Short boys:",
+    "verdict": "X"
+   },
+   {
+    "meme": 453,
+    "text": "class",
+    "type": "LOC",
+    "score": 0.5718,
+    "caption": "My classmates Me with my multi colours pen in class",
+    "verdict": "X"
+   },
+   {
+    "meme": 385,
+    "text": "Student",
+    "type": "PER",
+    "score": 0.9161,
+    "caption": "Teacher: Why are you using phone in class ? What you watching ? Student : I was watching porn sir ! Teacher : Tell me the truth ! Student : I was watching ক্লোজআপ কাছে আসার গল্প Teacher: Okay, I am breaking it .",
+    "verdict": "X"
+   },
+   {
+    "meme": 397,
+    "text": "KKR",
+    "type": "ORG",
+    "score": 0.9186,
+    "caption": "CSK না KKR চ্যাম্পিয়ন হবে 2019 IPL এ ? RCB চ্যাম্পিয়ন হবে লাডকি মে দম হ্যায় ! lol",
+    "verdict": "C"
+   },
+   {
+    "meme": 138,
+    "text": "Parents",
+    "type": "ORG",
+    "score": 0.6565,
+    "caption": "Parents: Go play with your cousin 20 years later :",
+    "verdict": "X"
+   },
+   {
+    "meme": 245,
+    "text": "Dipika Padukon",
+    "type": "PER",
+    "score": 0.9772,
+    "caption": "মেডামঃ তোমার দেখা সবথেকে সুন্দর মেয়ের নাম বল ফারস্ট বেঞ্চারঃ Taylor Swift মিড বেঞ্চারঃ Dipika Padukon বেক বেঞ্চারঃ মেডাম আপনি মেডাম বেক বেঞ্চার পটাইয়া ফেলছি",
+    "verdict": "C"
+   },
+   {
+    "meme": 317,
+    "text": "scientist",
+    "type": "PER",
+    "score": 0.8423,
+    "caption": "Tiktok এর বিকল্প App , NASA থেকে বানানো হবে NASA এর scientist : Meri taraf mat dekhiye , main aapki koi sahayata nahi kar paunga",
+    "verdict": "X"
+   },
+   {
+    "meme": 196,
+    "text": "Cgpa",
+    "type": "ORG",
+    "score": 0.747,
+    "caption": "আগে কেনো আসেনি ? Cgpa 3 after 4 semester Me",
+    "verdict": "X"
+   },
+   {
+    "meme": 573,
+    "text": "KKR",
+    "type": "ORG",
+    "score": 0.9718,
+    "caption": "এই তিনজনকে কোচ বা মেন্টর হিসাবে দেখব এই দুজনকে আলাদা টিমে খেলতে দেখব আর উপরের সবাইকে খুব ভালোবাসার পরও সাপোর্ট করব KKR কে কারন KKR হল নিজের ঘরের টিম",
+    "verdict": "C"
+   },
+   {
+    "meme": 624,
+    "text": "Batsman",
+    "type": "PER",
+    "score": 0.9497,
+    "caption": "বাংলাদেশি Batsman রা অন্য সব টিমের বিপক্ষেঃ I'm too weak. বাংলাদেশি Batsman রা Zimbabwe টিমের বিপক্ষেঃ UNLIMITED POWER !!!",
+    "verdict": "X"
+   },
+   {
+    "meme": 8,
+    "text": "PAKISTAN",
+    "type": "LOC",
+    "score": 0.7744,
+    "caption": "WHITE WASHED PAKISTAN WON SERIES AGAINST INDIA LOST ONE T20 MATCH AND EVERYBODY LOSES THEIR MIND",
+    "verdict": "C"
+   },
+   {
+    "meme": 304,
+    "text": "Richnima",
+    "type": "PER",
+    "score": 0.8493,
+    "caption": "Poornima* : Richnima*:",
+    "verdict": "C"
+   },
+   {
+    "meme": 624,
+    "text": "Batsman",
+    "type": "PER",
+    "score": 0.9514,
+    "caption": "বাংলাদেশি Batsman রা অন্য সব টিমের বিপক্ষেঃ I'm too weak. বাংলাদেশি Batsman রা Zimbabwe টিমের বিপক্ষেঃ UNLIMITED POWER !!!",
+    "verdict": "X"
+   },
+   {
+    "meme": 225,
+    "text": "The guy",
+    "type": "PER",
+    "score": 0.5937,
+    "caption": "You vs. The guy she tells you not to worry about",
+    "verdict": "X"
+   },
+   {
+    "meme": 451,
+    "text": "Brad pit",
+    "type": "PER",
+    "score": 0.8625,
+    "caption": "Angelina Jolie and Brad pit was such a cute couple !",
+    "verdict": "C"
+   },
+   {
+    "meme": 472,
+    "text": "IRAN",
+    "type": "LOC",
+    "score": 0.9057,
+    "caption": "USA: drone strikes Iran and kills military officer IRAN : announces revenge on USA Pakistan : *surrenders* Pakistan : Sorry. Force of habit",
+    "verdict": "C"
+   },
+   {
+    "meme": 314,
+    "text": "boyfriend",
+    "type": "PER",
+    "score": 0.5427,
+    "caption": "Nobody - শহরের চাচাতো বোন with her boyfriend",
+    "verdict": "X"
+   },
+   {
+    "meme": 618,
+    "text": "Teacher",
+    "type": "PER",
+    "score": 0.9821,
+    "caption": "Teacher: the senses are smell, hear, feel, taste and see Me : I can hear pictures Teacher: You can't hear pictures, silly Me:",
+    "verdict": "X"
+   },
+   {
+    "meme": 467,
+    "text": "Australia",
+    "type": "LOC",
+    "score": 0.8883,
+    "caption": "Australia: আমাদের আরেকটা শর্ত আপনে কথা কম বলেন বিদেশী মানুষ অত্যাধিক কথা ভালোনা",
+    "verdict": "C"
+   },
+   {
+    "meme": 510,
+    "text": "Random person",
+    "type": "PER",
+    "score": 0.5188,
+    "caption": "Random person : তুমি হিন্দু না মুসলিম ? তোমার জাত কি ? লালন : গাঞ্জা খাইয়া ই কূল পাইনা",
+    "verdict": "X"
+   },
+   {
+    "meme": 354,
+    "text": "Mom",
+    "type": "PER",
+    "score": 0.9799,
+    "caption": "Me - Mom can i hangout with my friends Mom - তোর তো দেখছি পাখা গজিয়েছে",
+    "verdict": "X"
+   },
+   {
+    "meme": 357,
+    "text": "Boys",
+    "type": "PER",
+    "score": 0.5776,
+    "caption": "Girls waking up Boys waking up",
+    "verdict": "X"
+   },
+   {
+    "meme": 161,
+    "text": "nanu",
+    "type": "PER",
+    "score": 0.903,
+    "caption": "8 Y/O me after unlocking nanu's Symphony phone by clicking up right button and then * এই শহরে আমার মতো হ্যাকার আর একটাও নেই ।",
+    "verdict": "X"
+   },
+   {
+    "meme": 55,
+    "text": "guy",
+    "type": "PER",
+    "score": 0.9059,
+    "caption": "what girl think guy want what guy really want",
+    "verdict": "X"
+   },
+   {
+    "meme": 458,
+    "text": "Doctor",
+    "type": "PER",
+    "score": 0.9601,
+    "caption": "She : আমার বর আমাকে অনেক জোরে জোরে করে ! Doctor : প্রবলেম টা কার হচ্ছে ? She: আমার প্রবলেম হচ্ছে , সহ্য করতে পারছি না Doctor : তাহলে আপনার বরকে আমার কাছে পাঠিয়ে দেবেন রাতে",
+    "verdict": "X"
+   },
+   {
+    "meme": 587,
+    "text": "CSE student",
+    "type": "PER",
+    "score": 0.8238,
+    "caption": "When you ask a 1st semester CSE student \" what is your future plan \" CSE Student - কম্পিউটার চলবে আর স্রোতের মত টাকা আসবে",
+    "verdict": "X"
+   },
+   {
+    "meme": 179,
+    "text": "Me and the boys",
+    "type": "PER",
+    "score": 0.5591,
+    "caption": "Me and the boys falling into কামের ফাঁদ before No Nut November be like জায়গাটাই খারাপ , বারবার পরে যাই",
+    "verdict": "X"
+   },
+   {
+    "meme": 557,
+    "text": "Ammu",
+    "type": "PER",
+    "score": 0.887,
+    "caption": "6 y/O me : আম্মু আর খাবো না। Ammu: তুই খাবি না তর বাপে খাবে ! abbu:",
+    "verdict": "X"
+   },
+   {
+    "meme": 455,
+    "text": "IPL",
+    "type": "ORG",
+    "score": 0.747,
+    "caption": "People dying everywhere in India Big companies and franchise Running the IPL",
+    "verdict": "C"
+   },
+   {
+    "meme": 564,
+    "text": "INTERNATIONAL FOOTBALL",
+    "type": "ORG",
+    "score": 0.5844,
+    "caption": "MESSI IN CLUB FOOTBALL MESSI IN INTERNATIONAL FOOTBALL",
+    "verdict": "X"
+   },
+   {
+    "meme": 209,
+    "text": "devil",
+    "type": "PER",
+    "score": 0.5628,
+    "caption": "The greatest trick devil ever pulled was Convincing Students that ভার্সিটি তে চান্স পেলে প্রতিটি দিনই ঈদ",
+    "verdict": "X"
+   },
+   {
+    "meme": 61,
+    "text": "your crush",
+    "type": "PER",
+    "score": 0.7046,
+    "caption": "When your crush finally knocks you and says \"কুত্তার বাচ্চা ছবি থেকে হাহা সরা\"",
+    "verdict": "X"
+   },
+   {
+    "meme": 453,
+    "text": "My classmates",
+    "type": "PER",
+    "score": 0.6954,
+    "caption": "My classmates Me with my multi colours pen in class",
+    "verdict": "X"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+# Datasets and everything derived from them stay out of version control. The
+# leading slash anchors these to the repository root, so src/data/ (source
+# code) is not swept up with /data/ (downloaded files).
+/data/
+/features/
+/runs/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/

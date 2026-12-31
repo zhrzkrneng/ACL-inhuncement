@@ -1,0 +1,21 @@
+# What a DORA run needs on top of a machine that already has torch and numpy
+# (a Kaggle or Colab GPU notebook). Installed by scripts/kaggle_dora.sh.
+#
+# transformers stays below 5, as in requirements.txt: the major version changes
+# the image features a CLIP checkpoint produces. Kaggle images can ship 5.x, so
+# this line downgrades it, and the check below the install prints what was used.
+transformers>=4.40,<5
+# XGLM tokenizer. 0.2.3 was generated with protobuf 7.36.1 and refuses to import
+# under the 6.x that a Colab image ships (VersionError), so it stays below it.
+# 0.2.2 gives the same token ids as 0.2.3 (checked).
+sentencepiece>=0.1.99,<0.2.3
+protobuf>=3.20
+huggingface_hub>=0.23
+scikit-learn>=1.3
+scipy>=1.10
+pillow>=10.0
+pyyaml>=6.0
+tqdm>=4.66
+# The optimizer the paper's appendix names. Imported only inside the function
+# that builds it, so CI, which does not install it, never needs it.
+madgrad>=1.3

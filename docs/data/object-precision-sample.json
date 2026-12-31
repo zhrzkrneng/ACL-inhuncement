@@ -1,0 +1,444 @@
+{
+ "split": "valid",
+ "n_memes_per_sheet": 16,
+ "sheet_seeds": [
+  0,
+  1
+ ],
+ "how": "python -m scripts.contact_sheet --split valid --n 16 --seed <seed> --cols 4",
+ "judge": "one reader, not blind; correct = clearly present, wrong = clearly absent, uncertain = plausible, not_verifiable = crowd counts",
+ "rows": [
+  {
+   "sheet": 0,
+   "meme": 0,
+   "label": "person",
+   "correct": 3,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 1,
+   "label": "person",
+   "correct": 3,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 2,
+   "label": "person",
+   "correct": 3,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 2,
+   "label": "tennis racket",
+   "correct": 0,
+   "wrong": 2,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 3,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 4,
+   "label": "cat",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 4,
+   "label": "bed",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 6,
+   "label": "person",
+   "correct": 2,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 6,
+   "label": "tie",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 2,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 7,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 7,
+   "label": "tie",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 8,
+   "label": "person",
+   "correct": 3,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 8,
+   "label": "bird",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 9,
+   "label": "person",
+   "correct": 2,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 9,
+   "label": "tie",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 10,
+   "label": "bus",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 11,
+   "label": "person",
+   "correct": 3,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 12,
+   "label": "person",
+   "correct": 2,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 12,
+   "label": "tie",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 2,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 13,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 0,
+   "meme": 14,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 11
+  },
+  {
+   "sheet": 0,
+   "meme": 15,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 8
+  },
+  {
+   "sheet": 1,
+   "meme": 0,
+   "label": "person",
+   "correct": 2,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 1,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 2,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 2,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 9
+  },
+  {
+   "sheet": 1,
+   "meme": 2,
+   "label": "skateboard",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 3,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 16
+  },
+  {
+   "sheet": 1,
+   "meme": 3,
+   "label": "frisbee",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 4,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 6
+  },
+  {
+   "sheet": 1,
+   "meme": 5,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 6,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 7,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 8,
+   "label": "person",
+   "correct": 2,
+   "wrong": 2,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 8,
+   "label": "cell phone",
+   "correct": 0,
+   "wrong": 2,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 8,
+   "label": "cup",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 2,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 9,
+   "label": "teddy bear",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 10,
+   "label": "person",
+   "correct": 2,
+   "wrong": 4,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 10,
+   "label": "tv",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 10,
+   "label": "bottle",
+   "correct": 0,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 11,
+   "label": "person",
+   "correct": 1,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 12,
+   "label": "person",
+   "correct": 1,
+   "wrong": 1,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 13,
+   "label": "person",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 6
+  },
+  {
+   "sheet": 1,
+   "meme": 13,
+   "label": "dining table",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 13,
+   "label": "chair",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 13,
+   "label": "sink",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 13,
+   "label": "potted plant",
+   "correct": 0,
+   "wrong": 0,
+   "uncertain": 1,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 14,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  },
+  {
+   "sheet": 1,
+   "meme": 15,
+   "label": "person",
+   "correct": 1,
+   "wrong": 0,
+   "uncertain": 0,
+   "not_verifiable": 0
+  }
+ ]
+}

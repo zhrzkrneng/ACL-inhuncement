@@ -1,0 +1,20 @@
+# The pairing the BHM paper uses: a CLIP vision tower with XGLM for the text.
+# The paper fine-tunes both; here both stay frozen and only a head is trained,
+# so numbers from this config are not comparable with the paper's.
+encoder:
+  name: clip-b32+xglm-564m
+  kind: split
+  image_model: openai/clip-vit-base-patch32
+  text_model: facebook/xglm-564M
+  max_text_length: 128
+  batch_size: 32
+
+model:
+  fusion: concat
+
+train:
+  epochs: 20
+  seed: 0
+
+data:
+  task: task1
